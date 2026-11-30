@@ -67,6 +67,50 @@
   }
 }
 
+// Windows : la base remet des coins carrés (y compris au survol), décale chaque moitié
+// d'un point vers l'extérieur et remplace le fond et l'ombre du bouton principal par
+// les siens. On rétablit la capsule et l'aspect des autres plateformes.
+body.platform-win32 .button-dropdown {
+  .primary-item,
+  .secondary-picker {
+    left: 0;
+    right: 0;
+  }
+  &,
+  &.btn-emphasis {
+    .primary-item,
+    .primary-item:hover {
+      border-radius: @brume-capsule 0 0 @brume-capsule;
+    }
+    .secondary-picker,
+    .secondary-picker:hover {
+      border-radius: 0 @brume-capsule @brume-capsule 0;
+    }
+    .only-item,
+    .only-item:hover {
+      border-radius: @brume-capsule;
+    }
+  }
+  &.btn-emphasis {
+    .primary-item,
+    .secondary-picker,
+    .only-item {
+      background: @brume-emphasis-bg;
+      box-shadow: @brume-emphasis-rim;
+      &:hover {
+        background: @brume-emphasis-bg-hover;
+        box-shadow: @brume-emphasis-rim;
+      }
+      &:active {
+        background: @brume-emphasis-bg-active;
+      }
+    }
+    .secondary-picker {
+      border-left: 1px solid fade(@btn-emphasis-text-color, 25%);
+    }
+  }
+}
+
 // Champs : anneau de focus de 3px, comme les contrôles natifs. Le contour
 // `:focus-visible` global de la base est retiré ici pour ne pas doubler l'anneau.
 textarea,
