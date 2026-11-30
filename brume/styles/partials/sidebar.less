@@ -257,6 +257,13 @@ body .account-sidebar .sidebar-activity {
     }
   }
 
+  // Windows et Linux : avec une hauteur de ligne de 1, le bas des jambages (y, g, p)
+  // dépasse de la boîte du texte, que la base masque pour l'ellipse. Les polices de ces
+  // plateformes ont des jambages plus longs que celle de macOS.
+  body:not(.platform-darwin) & .heading {
+    line-height: normal;
+  }
+
   // Lignes : une pastille par ligne. Le triangle est à l'intérieur de la pastille, sur
   // la colonne de départ ; toutes les icônes s'alignent derrière lui, qu'il soit
   // visible ou non.
