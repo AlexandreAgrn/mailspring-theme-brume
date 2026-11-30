@@ -56,8 +56,9 @@
 
 // Teintes d'accent calculées à l'exécution, pour suivre --brume-accent.
 @brume-accent-var: var(--brume-accent);
-@brume-accent-soft: color-mix(in oklab, @brume-accent-var 16%, @brume-paper);
-@brume-accent-softer: color-mix(in oklab, @brume-accent-var 8%, @brume-paper);
+@brume-accent-soft: color-mix(in oklab, @brume-accent-var 24%, @brume-paper);
+@brume-accent-softer: color-mix(in oklab, @brume-accent-var 12%, @brume-paper);
+@brume-accent-pressed: color-mix(in oklab, @brume-accent-var 32%, @brume-paper); // appui sur un fond @brume-accent-soft
 @brume-accent-sidebar: color-mix(in oklab, @brume-accent-var 16%, @brume-canvas);
 @brume-accent-ring: color-mix(in oklab, @brume-accent-var 28%, transparent);
 
