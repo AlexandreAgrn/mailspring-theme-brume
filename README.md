@@ -64,6 +64,10 @@ To make your own color variant, copy `brume-ardoise`, rename it in `package.json
 - Email bodies keep their own formatting: Mailspring renders them in an isolated frame that themes cannot reach.
 - The account setup window always uses Mailspring's default look: Mailspring disables themes there on purpose.
 
+## Companion plugin
+
+[Sign-in Codes](https://github.com/AlexandreAgrn/mailspring-sign-in-codes) shows one-time sign-in codes next to the subject and in the message header, and adds a "Copy code" button to new-mail notifications. It is fully compatible with Brume and Brume Ardoise: its pill takes the active theme's accent color.
+
 ## Credits
 
 Brume Ardoise's slate and coral palette is inspired by Darkside by Jamie Wilson, one of Mailspring's built-in themes (MIT). Built on the [Mailspring Theme Starter](https://github.com/Foundry376/Mailspring-Theme-Starter).
