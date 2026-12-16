@@ -2,13 +2,13 @@
 //
 // Lecture Liquid Glass :
 // - en-tête calme : libellés discrets, filets à peine visibles, aucun cadre ;
-// - barre de mise en forme en "plateau" arrondi plutôt qu'entre deux traits ;
+// - barre de mise en forme dans l'en-tête, sous l'objet, alignée à gauche comme les
+//   autres lignes ;
 // - barre d'actions en capsule flottante en bas, comme les barres d'outils de macOS 26 ;
-// - rayons concentriques : plateau 14pt, boutons 10pt (4pt de marge), sur l'échelle
-//   de rayons du thème.
+// - rayons sur l'échelle du thème : capsules pour la barre d'actions et l'expéditeur,
+//   10pt pour les boutons de mise en forme.
 
 @brume-tray: @brume-fill-opaque; // plateaux opaques : barre d'actions, expéditeur
-@brume-toolbar-bubble: fade(@brume-paper, 95%); // bulle de mise en forme
 @brume-tray-hover: @brume-fill;
 @brume-tray-radius: @brume-radius-l;
 @brume-tray-inset: 4px; // 14 - 4 = 10 : @brume-radius-m pour les boutons
@@ -106,8 +106,10 @@ body.window-type-composer {
 
 //======================== Barre de mise en forme =====================//
 
-// Le plateau épouse ses boutons et se centre dans la colonne du composeur, au lieu de
-// s'étirer sur toute la largeur avec les boutons tassés à gauche.
+// Une ligne de l'en-tête, sous l'objet : boutons nus alignés à gauche (le premier
+// pictogramme au droit du texte), filet en dessous comme entre les autres champs. Plus de
+// bulle centrée : seul élément centré du composeur, elle rompait l'alignement à gauche,
+// et sa deuxième ligne se centrait dans une réponse au volet de lecture étroit.
 //
 // Barre toujours visible au défilement : Mailspring la fait suivre en JavaScript
 // (position absolue recalculée à chaque événement "scroll"). Ces événements arrivent
@@ -116,7 +118,8 @@ body.window-type-composer {
 // on neutralise les valeurs posées par le script (styles en ligne, d'où !important).
 // Le collant est borné par le corps du message (.RichEditor-root), comme le calcul
 // d'origine : la barre ne déborde jamais sous l'en-tête ni sous la barre d'actions.
-@brume-toolbar-btn: 28px; // 36 - 2 x 4 : plateau de 36pt, boutons concentriques
+@brume-toolbar-btn: 28px;
+@brume-toolbar-btn-inset: 6px; // retrait du pictogramme dans son bouton
 
 .RichEditor-root .RichEditor-toolbar {
   position: sticky;
@@ -148,31 +151,30 @@ body.window-type-composer {
   font-size: @font-size-small;
 
   // Hauteur réservée dès le premier rendu (la barre n'apparaît qu'après 400ms) :
-  // le texte ne descend plus d'un cran à son arrivée.
+  // le texte ne descend plus d'un cran à son arrivée. Fond du composeur : la barre
+  // collée en haut recouvre le texte qui défile dessous.
   .floating-container {
     border-bottom: 0;
-    padding: 6px 0 4px;
-    background: transparent;
-    min-height: 6px + @brume-toolbar-btn + 2 * @brume-tray-inset + 4px;
+    padding: 6px 0;
+    background: @brume-paper;
+    box-shadow: inset 0 -0.5px 0 @brume-hairline;
+    min-height: @brume-toolbar-btn + 12px;
   }
 
   .inner {
-    width: fit-content;
-    max-width: 100%;
-    margin: 0 auto;
-    justify-content: center;
-    border-radius: @brume-tray-radius;
-    padding: @brume-tray-inset;
+    width: auto;
+    max-width: none;
+    margin: 0 0 0 -@brume-toolbar-btn-inset;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 0;
     gap: 2px;
-    // Bulle flottante : verre presque couvrant (le texte qui défile dessous ne doit
-    // pas gêner la lecture des boutons), reflet sur l'arête haute, ombre portée.
-    // Le flou s'ajoute là où le moteur l'applique ; sans lui, la bulle reste lisible.
-    .brume-glass();
-    background-color: @brume-toolbar-bubble;
-    box-shadow: @brume-glass-edge, 0 6px 18px -8px fade(@brume-ink, 22%), 0 1px 3px fade(@brume-ink, 6%);
+    background: transparent;
+    box-shadow: none;
+    border-radius: 0;
   }
 
-  // Boutons du plateau seulement : les menus déroulants (lien, couleur) contiennent
+  // Boutons de la barre seulement : les menus déroulants (lien, couleur) contiennent
   // aussi des boutons, qui gardent leur forme.
   .inner > button,
   .inner > .link-picker > button {
@@ -224,7 +226,7 @@ body.window-type-composer {
     padding: 0;
     margin: 0 6px 1px;
     border-radius: 50%;
-    box-shadow: 0 0 0 0.5px @brume-control-border, 0 0 0 2.5px @brume-tray,
+    box-shadow: 0 0 0 0.5px @brume-control-border, 0 0 0 2.5px @brume-paper,
       0 0 0 3px @brume-hairline-strong;
   }
 
@@ -238,11 +240,11 @@ body.window-type-composer {
   }
 }
 
-// Le composeur intégré au fil force le fond du plateau : on garde le nôtre.
+// Le composeur intégré au fil force un fond sous les boutons : la barre reste nue.
 #message-list .message-item-wrap .message-item-white-wrap.composer-outer-wrap {
   .RichEditor-toolbar .inner,
   &.focused .RichEditor-toolbar .inner {
-    background-color: @brume-toolbar-bubble;
+    background-color: transparent;
   }
 }
 
@@ -264,7 +266,10 @@ body.window-type-composer {
   }
 }
 
-.composer-inner-wrap .composer-action-bar-content,
+// Sélecteur au niveau de la base (.composer-inner-wrap .composer-action-bar-wrap ...) :
+// sans lui, la réponse intégrée gardait le retrait de 22,5pt de la base et Envoyer
+// n'était pas au même endroit que dans la fenêtre.
+.composer-inner-wrap .composer-action-bar-wrap .composer-action-bar-content,
 .composer-full-window .composer-inner-wrap .composer-action-bar-content {
   align-items: center;
   gap: 2px; // les pastilles des options activées ne se touchent plus
@@ -352,6 +357,34 @@ body.window-type-composer {
     }
     .secondary-items img.content-mask {
       background-color: @brume-icon;
+    }
+  }
+}
+
+// Barre d'actions étroite (réponse intégrée dans un volet de lecture étroit) : les
+// boutons des plugins passaient sur deux lignes et la capsule devenait un ovale haut.
+// Sous 560pt de large : Envoyer en icône seule (le libellé reste dans l'infobulle et
+// pour les lecteurs d'écran), boutons à menu resserrés. Avec beaucoup de plugins, la
+// barre peut encore passer sur deux lignes.
+.composer-inner-wrap .composer-action-bar-wrap {
+  container: brume-actions / inline-size;
+}
+@container brume-actions (max-width: 560px) {
+  .composer-inner-wrap .composer-action-bar-wrap {
+    .btn-send {
+      margin-right: 4px;
+      .primary-item {
+        padding: 0 12px;
+        .text {
+          display: none;
+        }
+      }
+      .secondary-picker {
+        padding: 0 8px 0 6px;
+      }
+    }
+    .btn.btn-toolbar:not(.btn-emphasis) {
+      padding: 0 5px;
     }
   }
 }
