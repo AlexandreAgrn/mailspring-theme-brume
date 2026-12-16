@@ -6,13 +6,13 @@
 //    clavier de la liste (le cadre autour de la dernière ligne cliquée) disparaît.
 //    Les cases cochées et le fil ouvert sont conservés.
 //
-// Seul comportement du thème qui demande du code : Mailspring ne gère pas ces clics, et
-// une feuille de style ne peut pas modifier une sélection. Le module est chargé à
-// l'activation du thème et retiré quand on en change.
+// Mailspring ne gère pas ces clics, et une feuille de style ne peut pas modifier une
+// sélection : d'où ce module, chargé à l'activation du thème et retiré quand on en change.
 //
-// Le module ajoute aussi un bouton "relever le courrier" en haut à droite de la liste des
-// fils (voir SyncNowButton) et, dans les indésirables, l'adresse de l'expéditeur sous son
-// nom (voir SenderAddress, en fin de fichier).
+// Il ajoute aussi un bouton "relever le courrier" en haut à droite de la liste des fils
+// (voir SyncNowButton) et, dans les indésirables, l'adresse de l'expéditeur sous son nom
+// (voir SenderAddress, en fin de fichier). Ce sont les trois seuls comportements du
+// thème qui demandent du code.
 
 const LISTS = [
   { selector: '.thread-list', collection: 'thread' },

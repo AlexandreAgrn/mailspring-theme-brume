@@ -65,6 +65,7 @@
 // Verre : uniquement pour les calques flottants (popovers, menus, modales).
 @brume-glass-fill: fade(#ffffff, 72%);
 @brume-glass-fill-solid: #ffffff;
+@brume-glass-fill-dense: fade(#ffffff, 92%); // calques posés sur du texte serré (suggestions de recherche)
 @brume-glass-blur: blur(28px) saturate(170%);
 @brume-glass-edge: inset 0 1px 0 fade(#ffffff, 90%), inset 0 0 0 0.5px fade(#ffffff, 55%),
   0 0 0 0.5px fade(@brume-ink, 10%);
@@ -90,20 +91,11 @@
 @brume-capsule-edge: inset 0 1px 0 fade(#ffffff, 95%), 0 0 0 0.5px @brume-hairline-strong,
   0 1px 2px fade(@brume-ink, 5%);
 
-// Recherche de la liste des fils (lentille de verre, controls.less).
-// @brume-search-tint : teinte du corps, redéfinie par les variantes dont le canvas est blanc.
-@brume-search-inset: 8px; // = bord des pastilles de survol et de sélection de la liste
-@brume-search-tint: @brume-canvas;
-@brume-search-body: linear-gradient(180deg, mix(@brume-search-tint, @brume-paper, 25%) 0%,
-  mix(@brume-search-tint, @brume-paper, 75%) 100%);
-@brume-search-rim: linear-gradient(180deg, #ffffff 0%, fade(@brume-ink, 5%) 40%, fade(@brume-ink, 16%) 100%);
-@brume-search-glow: inset 0 1px 1px #ffffff, inset 0 -3px 6px -3px fade(#ffffff, 90%);
-@brume-search-shadow: @brume-search-glow, 0 6px 14px -6px fade(@brume-ink, 18%), 0 1px 2px fade(@brume-ink, 6%);
-@brume-search-shadow-hover: @brume-search-glow, 0 8px 18px -6px fade(@brume-ink, 22%), 0 1px 2px fade(@brume-ink, 6%);
-@brume-search-focus-rim: linear-gradient(180deg, color-mix(in oklab, @brume-accent-var 25%, #ffffff) 0%,
-  color-mix(in oklab, @brume-accent-var 75%, transparent) 100%);
-@brume-search-focus-shadow: inset 0 1px 1px #ffffff, 0 0 0 4px @brume-accent-ring,
-  0 8px 18px -6px color-mix(in oklab, @brume-accent-var 40%, transparent);
+// Recherche de la liste des fils : retrait des bords, aligné sur les pastilles de la liste.
+@brume-search-inset: 8px;
+// Champs de recherche au focus : filet et anneau d'accent.
+@brume-search-focus-ring: 0 0 0 1px color-mix(in oklab, @brume-accent-var 55%, transparent),
+  0 0 0 4px @brume-accent-ring;
 
 // Barre latérale et sa portion de barre d'outils : rôles de couleur.
 // Les règles (sidebar.less, toolbar.less) n'utilisent que ces jetons ; une variante de
@@ -135,11 +127,24 @@
 @brume-sidebar-warning: @brume-peach; // pastille "hors ligne"
 
 
-// Bouton "Nouveau message" : seule capsule teintée de la barre d'outils.
+// Bouton de création (Nouveau message, évènement, contact) : seule capsule teintée de la
+// barre d'outils.
 @brume-compose-bg: @brume-accent-soft;
 @brume-compose-bg-hover: color-mix(in oklab, @brume-accent-var 22%, @brume-paper);
 @brume-compose-icon: @accent-primary;
+@brume-compose-text: @accent-primary;
 @brume-compose-edge: @brume-capsule-edge;
+
+// Barre d'outils de la fenêtre principale, couleur du rail (surfaces.less) : capsules,
+// champs de recherche et leurs icônes.
+@brume-chrome-capsule-bg: fade(@brume-paper, 78%);
+@brume-chrome-capsule-bg-hover: @brume-fill-opaque-strong;
+@brume-chrome-capsule-icon: @text-color-subtle;
+@brume-chrome-capsule-icon-hover: @brume-ink;
+@brume-chrome-capsule-edge: @brume-capsule-edge;
+@brume-chrome-capsule-divider: @brume-hairline;
+@brume-chrome-accent: @accent-primary; // jetons de recherche (is:, in:...) et loupe au focus
+@brume-chrome-clear: fade(@brume-ink, 48%); // bouton d'effacement : 3:1 sur le champ
 
 // Élément sélectionné des menus et listes de suggestions.
 @brume-menu-selected-bg: @accent-primary;
@@ -178,6 +183,7 @@
 @component-active-bg: @background-primary;
 
 @background-primary: @brume-paper;
+@side-panel-bg: @brume-mist; // panneaux de droite (contact, agenda, évènement) : fond de lecture, fiches en cartes
 @background-off-primary: #fcfcfe;
 @background-secondary: @brume-mist;
 @background-tertiary: #7c8197;
@@ -297,10 +303,11 @@
 @ardoise-panel-text-dim: fade(#b9b8cc, 78%); // intitulés, triangles : 4,5:1 sur l'ardoise
 @ardoise-panel-strong: #ffffff; // 13,2:1
 
-// Surfaces : barre d'outils blanche comme la liste, lecture teintée d'ardoise.
+// Surfaces : contenu blanc, lecture teintée d'ardoise. La barre d'outils de la fenêtre
+// principale prend la couleur du rail (surfaces.less) ; @brume-toolbar-bg ne sert plus
+// qu'aux fenêtres détachées (fil, composeur).
 @brume-canvas: #ffffff;
 @brume-mist: #f5f5f7;
-@brume-search-tint: mix(@ardoise-panel, #ffffff, 8%); // lentille de recherche (le canvas est blanc)
 
 // Accent corail pastel (Darkside : #f18260, adouci).
 // Aplat : 5,8:1 avec le texte ardoise posé dessus. Il ne porte jamais de texte blanc.
@@ -347,12 +354,25 @@
 @brume-sidebar-spinner: @brume-accent;
 @brume-sidebar-warning: @brume-apricot;
 
-// Bouton "Nouveau message" : capsule de verre sombre.
-@brume-compose-bg: fade(#ffffff, 9%);
-@brume-compose-bg-hover: fade(#ffffff, 15%);
-@brume-compose-icon: @ardoise-panel-strong;
-@brume-compose-edge: inset 0 1px 0 fade(#ffffff, 12%), 0 0 0 0.5px fade(#000000, 25%),
+// Bouton de création : aplat corail sur l'ardoise, comme l'aplat pervenche de Brume.
+// Icône en corail pastel ; libellé blanc (en corail, il tomberait vers 4,5:1 sur l'aplat).
+@brume-compose-bg: fade(#f0937a, 17%);
+@brume-compose-bg-hover: fade(#f0937a, 24%);
+@brume-compose-icon: @brume-accent;
+@brume-compose-text: @ardoise-panel-strong;
+@brume-compose-edge: inset 0 1px 0 fade(#ffffff, 8%), 0 0 0 0.5px fade(#f0937a, 30%),
   0 1px 2px fade(#000000, 12%); // même forme que @brume-capsule-edge
+
+// Capsules et champs de la barre couleur rail : verre sombre.
+@brume-chrome-capsule-bg: fade(#ffffff, 9%);
+@brume-chrome-capsule-bg-hover: fade(#ffffff, 15%);
+@brume-chrome-capsule-icon: @ardoise-panel-text;
+@brume-chrome-capsule-icon-hover: @ardoise-panel-strong;
+@brume-chrome-capsule-edge: inset 0 1px 0 fade(#ffffff, 12%), 0 0 0 0.5px fade(#000000, 25%),
+  0 1px 2px fade(#000000, 12%);
+@brume-chrome-capsule-divider: fade(#ffffff, 10%);
+@brume-chrome-accent: mix(#ffffff, #f0937a, 15%); // corail éclairci : 4,9:1 sur le champ (pastel 4,3:1, profond 1,9:1)
+@brume-chrome-clear: fade(#b9b8cc, 72%);
 
 // Menus : le corail pastel ne porte pas de texte blanc, sélection en aplat doux.
 @brume-menu-selected-bg: color-mix(in oklab, @brume-accent-var 30%, @brume-paper);

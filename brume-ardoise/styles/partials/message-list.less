@@ -340,22 +340,239 @@
   }
 }
 
-.sidebar-participant-picker {
-  padding: @brume-card-gap @brume-card-gap 20px;
+
+// Sélecteur de panneaux (Mailspring 2 : un seul bouton "Participants ⌄" qui ouvre un menu).
+// La règle précédente, faite pour des onglets, en faisait une barre grise pleine largeur :
+// intitulé compact, sans fond, pastille au survol, comme les intitulés de la barre latérale.
+.sidebar-panels .sidebar-panel-switcher {
+  align-self: flex-start;
+  max-width: calc(~'100% - ' (2 * @brume-card-gap));
+  height: 28px;
+  margin: 10px @brume-card-gap 2px (@brume-card-gap - 8px);
+  padding: 0 8px;
+  border-radius: @brume-capsule;
+  background: transparent;
+  color: @brume-ink;
+  font-size: @font-size-small;
+  font-weight: @font-weight-semi-bold;
+  transition: background 120ms ease-out;
+  svg {
+    color: @brume-icon;
+  }
+  &:hover,
+  &[aria-expanded='true'] {
+    background: @brume-fill;
+  }
 }
 
-// Sélecteur de panneaux : contrôle segmenté en capsule.
-.sidebar-panels .sidebar-panel-switcher {
-  margin: @brume-card-gap @brume-card-gap 0;
-  padding: 3px;
-  border-radius: @brume-capsule;
-  background: @brume-fill;
+// Panneaux de droite de Mailspring 2 (participants, agenda, évènement) : le même langage
+// que le fil de lecture. Fond de lecture (@side-panel-bg = @brume-mist) au lieu d'un
+// panneau blanc sous un bandeau gris ; chaque fiche dans une carte blanche aux marges des
+// cartes de message ; filets en retrait dans les cartes au lieu de lignes bord à bord.
+@brume-panel-pad: 14px;
 
-  .sidebar-panel-tab {
+.brume-panel-card() {
+  margin: 0 @brume-card-gap @brume-card-gap;
+  background: @brume-paper;
+  border-radius: @brume-radius-l;
+  box-shadow: @brume-card-shadow;
+}
+.brume-panel-divider() {
+  border-top: 0.5px solid @brume-hairline-strong;
+}
+
+// Retour ("< 2 participants", "< Agenda") : un fil d'Ariane discret, pas un second titre.
+// Le sélecteur de panneaux au-dessus ("Participants ⌄") est le titre du panneau (gras,
+// encre) ; le retour, en petit, gris et sans gras, se lit comme un chemin vers la liste.
+// Mailspring donne aux deux presque le même libellé et le même style.
+.contact-panel .panel-back-button,
+.event-panel .event-panel-header .panel-back-button {
+  height: 22px;
+  margin: 2px 0 6px (@brume-card-gap - 4px);
+  padding: 0 8px 0 0;
+  border-radius: @brume-capsule;
+  color: @text-color-subtle;
+  font-size: @font-size-smaller;
+  font-weight: @font-weight-normal;
+  transition: background 120ms ease-out, color 120ms ease-out;
+  img.content-mask {
+    zoom: 0.4 !important;
+    background-color: @brume-icon;
+  }
+  &:hover {
+    background: @brume-fill-subtle;
+    color: @brume-ink;
+  }
+}
+.contact-panel .panel-back-button + .sidebar-contact-card .personal-info {
+  padding-top: @brume-panel-pad;
+}
+
+// Fiche du contact : la base l'étire bord à bord (marges de -14px) pour ses filets.
+.sidebar-contact-card {
+  padding: 0;
+}
+.sidebar-contact-card .participant-profile,
+.sidebar-contact-card .related-threads,
+.sidebar-contact-card .sidebar-github-profile {
+  .brume-panel-card();
+}
+.sidebar-contact-card .participant-profile {
+  overflow: hidden;
+  .personal-info {
+    gap: 12px;
+    padding: @brume-panel-pad;
+  }
+  .full-name {
+    font-size: 15px;
+    font-weight: @font-weight-semi-bold;
+    color: @brume-ink;
+  }
+  .profile-section {
+    margin: 0 @brume-panel-pad;
+    padding: 10px 0;
+    border-top: 0;
+    .brume-panel-divider();
+  }
+  .icon-row > svg {
+    color: @brume-icon;
+  }
+  .find-cta .btn {
     border-radius: @brume-capsule;
-    &.active {
-      box-shadow: @brume-ring, 0 1px 3px fade(@brume-ink, 10%);
+  }
+}
+.sidebar-contact-card .related-threads {
+  padding: 6px;
+  border-top: 0;
+  .related-thread {
+    min-height: 30px;
+    padding: 0 8px;
+    border-radius: @brume-radius-s;
+    &:hover {
+      background: @brume-fill-subtle;
     }
+  }
+  .related-thread-icon {
+    color: @brume-icon;
+  }
+  .timestamp {
+    color: @text-color-very-subtle;
+  }
+  .toggle {
+    padding: 4px 8px 4px 34px;
+    color: @brume-accent-ink;
+  }
+}
+.sidebar-contact-card .sidebar-github-profile {
+  padding: 12px @brume-panel-pad;
+  h2 {
+    margin-bottom: 8px;
+    color: @text-color-very-subtle;
+    &:after {
+      display: none;
+    }
+  }
+}
+
+// Liste des participants : une carte, lignes en pastilles.
+.sidebar-participant-picker {
+  .brume-panel-card();
+  margin-top: 4px;
+  padding: 6px;
+  button {
+    padding: 6px 8px;
+    border-radius: @brume-radius-s;
+    &:hover,
+    &[aria-pressed='true'] {
+      background: @brume-fill-subtle;
+    }
+  }
+}
+
+// Agenda (calendrier, et à côté d'une invitation dans Mail) : jours en intitulés de barre
+// latérale, évènements en petites cartes blanches avec leur barre de couleur.
+.agenda-panel {
+  border-left-color: @brume-hairline;
+  .agenda-event-list {
+    padding: 0 @brume-card-gap @brume-card-gap;
+  }
+  .agenda-day {
+    padding-top: 14px;
+  }
+  .agenda-day-header {
+    padding: 3px 2px 8px;
+    font-size: @font-size-smaller;
+    color: @text-color-very-subtle;
+    &.is-today {
+      color: @brume-accent-ink;
+    }
+  }
+  .agenda-event {
+    margin-bottom: 6px;
+    padding: 8px 10px 8px 8px;
+    border-radius: @brume-radius-m;
+    background: @brume-paper;
+    box-shadow: @brume-card-shadow;
+    transition: box-shadow 120ms ease-out, background 120ms ease-out;
+    &:hover {
+      background: @brume-paper;
+      box-shadow: @brume-card-shadow, 0 0 0 1px @brume-hairline-strong;
+    }
+    &:focus {
+      box-shadow: @brume-card-shadow, 0 0 0 2px @brume-accent-ring;
+    }
+    // Sélection : aplat pastel et texte à l'encre (la base : accent plein, texte blanc).
+    &.selected {
+      background: @brume-accent-softer;
+      box-shadow: inset 0 0 0 1px color-mix(in oklab, @brume-accent-var 40%, transparent);
+      .agenda-event-title,
+      .agenda-event-time,
+      .agenda-event-duration {
+        color: inherit;
+      }
+      .agenda-event-time,
+      .agenda-event-duration {
+        color: @text-color-subtle;
+      }
+      .agenda-event-color-bar {
+        --event-band-color: inherit;
+      }
+    }
+  }
+  .agenda-event-color-bar {
+    width: 3px;
+  }
+  .agenda-event-title {
+    font-weight: @font-weight-medium;
+    color: @brume-ink;
+  }
+}
+
+// Évènement ouvert : en-tête sur le fond, contenu dans une carte.
+.event-panel {
+  border-left-color: @brume-hairline;
+  .event-panel-header {
+    padding: 4px @brume-card-gap 2px 0;
+  }
+  .event-panel-body > .scroll-region-content > .scroll-region-content-inner {
+    .brume-panel-card();
+  }
+  .event-panel-title {
+    padding: @brume-panel-pad @brume-panel-pad 12px;
+    border-bottom: 0;
+    font-weight: @font-weight-semi-bold;
+    input {
+      font-weight: inherit;
+    }
+  }
+  .event-panel-section {
+    margin: 0 @brume-panel-pad;
+    padding: 10px 0;
+    border-bottom: 0;
+    .brume-panel-divider();
+  }
+  .event-panel-icon {
+    color: @brume-icon;
   }
 }
 

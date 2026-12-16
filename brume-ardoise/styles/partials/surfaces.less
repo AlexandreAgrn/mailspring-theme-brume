@@ -29,6 +29,200 @@ body .sheet-toolbar {
   }
 }
 
+// Mailspring 2 pose le contenu de chaque section dans une carte (marge de 4pt, filet,
+// coins arrondis) sous une barre d'outils de la couleur du rail. Avec les colonnes de la
+// barre teintées comme leur contenu, le filet se lisait comme une barre sous la recherche
+// (noire dans Ardoise), et la couleur du rail débordait en liseré à droite et en bas.
+// Le contenu remonte jusqu'à la barre et touche les bords de la fenêtre.
+.nav-rail-content {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+}
+
+// Fenêtre principale : une seule barre d'outils, de la couleur du rail, sur toute la
+// largeur et dans toutes les sections, comme Mailspring 2 la dessine pour Activité et Vues.
+// Avant, chaque segment prenait la teinte de sa colonne : la barre changeait d'une section
+// à l'autre (sombre sur Activité, blanche sur Calendrier, segmentée sur Mail). Les fenêtres
+// détachées (fil, composeur) gardent la règle des colonnes ci-dessus.
+//
+// Tout ce qui se pose sur cette barre passe par .brume-on-chrome() : textes et icônes au
+// ton de la barre latérale, capsules et champs en verre de la barre (@brume-chrome-*).
+// Un nouvel élément de la barre s'ajoute ici, avec ces jetons, pour rester lisible sur
+// l'ardoise. Les icônes de Mailspring ne sont pas toutes des masques : la loupe et la
+// croix des recherches sont des images remplacées par un masque (controls.less), le
+// bouton de relève est un span (toolbar.less), la cloche et le bouton de création sont
+// des SVG colorés par `color`.
+@brume-chrome-bar: ~'.sheet-toolbar:has(+ .nav-rail-frame)';
+
+.brume-on-chrome() {
+  > [role='toolbar'] {
+    background-color: @brume-sidebar-bg;
+  }
+
+  // Textes et boutons nus.
+  .item-back,
+  .item-back-title,
+  .window-title {
+    color: @brume-sidebar-strong;
+  }
+  .item-back img.content-mask,
+  .btn-ghost:not([aria-pressed='true']) img.content-mask,
+  .btn-bare img.content-mask {
+    background-color: @brume-sidebar-icon;
+  }
+  .btn-ghost:not([aria-pressed='true']),
+  .btn-bare {
+    color: @brume-sidebar-icon;
+    &:hover {
+      color: @brume-sidebar-strong;
+      img.content-mask {
+        background-color: @brume-sidebar-strong;
+      }
+    }
+  }
+  .btn-ghost:not([aria-pressed='true']):hover {
+    background: @brume-sidebar-hover;
+  }
+  .btn-ghost[aria-pressed='true'] {
+    background: @brume-sidebar-selected-bg;
+    color: @brume-sidebar-strong;
+    img.content-mask {
+      background-color: @brume-sidebar-strong;
+    }
+  }
+  .text-select {
+    color: @brume-sidebar-strong;
+    img.content-mask {
+      background-color: @brume-sidebar-icon;
+    }
+    &:hover {
+      background: @brume-sidebar-hover;
+    }
+  }
+
+  // Boutons de la barre hors macOS (Mailspring n'y dessine pas de capsules) : icônes au
+  // ton de la barre latérale, sombres sur l'ardoise sinon. Sur macOS, les capsules
+  // (règle suivante, plus spécifique) prennent le relais.
+  .btn-toolbar:not(.item-compose) {
+    color: @brume-sidebar-icon;
+    img.content-mask {
+      background-color: @brume-sidebar-icon;
+    }
+    &:hover img.content-mask {
+      background-color: @brume-sidebar-strong;
+    }
+  }
+
+  // Champs de recherche (fils, contacts, évènements) : verre de la barre, texte, curseur
+  // et icônes au ton de la barre latérale. Au focus : anneau d'accent (la règle de
+  // controls.less est moins spécifique que celle-ci, d'où sa reprise ici) et loupe et
+  // jetons de recherche (is:, in:...) en @brume-chrome-accent.
+  .thread-search-bar,
+  .contact-search-bar,
+  .event-search-bar {
+    background: @brume-chrome-capsule-bg;
+    box-shadow: @brume-chrome-capsule-edge;
+    color: @brume-sidebar-strong;
+    img.content-mask,
+    img[src*='/searchloupe@'] {
+      background-color: @brume-sidebar-icon;
+    }
+    img[src*='/searchclear@'] {
+      background-color: @brume-chrome-clear;
+      &:hover {
+        background-color: @brume-sidebar-strong;
+      }
+    }
+    input,
+    .tokenizing-contenteditable,
+    [contenteditable] {
+      color: @brume-sidebar-strong;
+      caret-color: @brume-sidebar-strong;
+    }
+    .tokenizing-contenteditable .layer-text {
+      caret-color: @brume-sidebar-strong;
+    }
+    .layer-tokens {
+      color: @brume-sidebar-strong;
+      .layer-token {
+        color: @brume-chrome-accent;
+      }
+    }
+    input::placeholder,
+    .layer-text,
+    &.placeholder .layer-tokens {
+      color: @brume-sidebar-text;
+    }
+    &:focus-within {
+      box-shadow: @brume-chrome-capsule-edge, @brume-search-focus-ring;
+      img[src*='/searchloupe@'] {
+        background-color: @brume-chrome-accent;
+      }
+    }
+  }
+
+  // Bouton de relève du courrier (lib/main.js).
+  .btn-toolbar.brume-sync-now .brume-sync-now-icon {
+    background-color: @brume-chrome-capsule-icon;
+  }
+  .btn-toolbar.brume-sync-now:hover .brume-sync-now-icon {
+    background-color: @brume-chrome-capsule-icon-hover;
+  }
+}
+
+@{brume-chrome-bar} > .sheet-toolbar-container,
+@{brume-chrome-bar} > div > .sheet-toolbar-container {
+  .brume-on-chrome();
+}
+
+// Capsules de la barre (macOS seulement : ailleurs, Mailspring dessine des boutons nus).
+body.platform-darwin @{brume-chrome-bar} .sheet-toolbar-container {
+  .btn-toolbar:not(.item-compose),
+  .message-toolbar-arrow {
+    background: @brume-chrome-capsule-bg;
+    box-shadow: @brume-chrome-capsule-edge;
+    color: @brume-chrome-capsule-icon;
+    img.content-mask {
+      background-color: @brume-chrome-capsule-icon;
+    }
+    &::before {
+      background-color: @brume-chrome-capsule-icon;
+    }
+    &:not(.disabled):hover {
+      background: @brume-chrome-capsule-bg-hover;
+      color: @brume-chrome-capsule-icon-hover;
+      img.content-mask,
+      &::before {
+        background-color: @brume-chrome-capsule-icon-hover;
+      }
+    }
+  }
+  .button-group {
+    box-shadow: @brume-chrome-capsule-edge;
+    .btn.btn-toolbar {
+      box-shadow: none;
+      &:not(:first-child) {
+        border-left-color: @brume-chrome-capsule-divider;
+      }
+    }
+  }
+  .message-toolbar-arrow.up {
+    box-shadow: @brume-chrome-capsule-edge, inset 1px 0 0 @brume-chrome-capsule-divider;
+  }
+}
+
+// Suggestions de recherche ouvertes : la barre cesse d'être une zone de déplacement de
+// la fenêtre. Sur macOS, un clic dans une zone de déplacement n'arrive jamais à la page :
+// le champ ne perdait pas le focus et les suggestions restaient ouvertes. Le temps de la
+// saisie, un clic dans la barre les ferme ; la fenêtre se déplace de nouveau ensuite.
+.sheet-toolbar:has(.thread-search-bar:focus-within) {
+  &,
+  * {
+    -webkit-app-region: no-drag;
+  }
+}
+
 // Séparateurs de colonnes : un filet à peine visible, les teintes font le reste.
 .flexbox-handle-horizontal div {
   box-shadow: 0.5px 0 0 @brume-hairline;

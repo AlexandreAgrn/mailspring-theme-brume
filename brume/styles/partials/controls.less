@@ -134,35 +134,32 @@ input[type='url'] {
   outline: 2px solid @brume-accent-ring;
   outline-offset: 2px;
 }
+// Conteneurs que Mailspring focalise par script (tabIndex=-1, comme le contenu des
+// popovers) : pas de contour, il entourait tout le popover de la cloche.
+[tabindex='-1']:focus-visible {
+  outline: none;
+}
 
-// Recherche de la liste des fils : lentille de verre. Bords alignés sur les pastilles de
-// survol et de sélection de la liste (8pt). Bordure de 1px en dégradé (lumière venue du
-// haut), corps teinté, lueur intérieure et ombre portée diffuse. Pas de flou : rien ne
-// défile sous la barre. La bordure est compensée dans le retrait : la loupe reste à 20pt
-// du bord de la colonne, au droit des cases à cocher.
+// Recherches de la barre d'outils (messagerie, calendrier, contacts) : le champ de
+// Mailspring 2, le même partout. Dans la liste, bords alignés sur les pastilles (8pt) et
+// loupe à 20pt du bord de la colonne, au droit des cases à cocher. Au focus : anneau
+// d'accent. Couleurs du champ sur la barre de la fenêtre principale : surfaces.less.
 .toolbar-ThreadList .thread-search-bar {
   margin-left: @brume-search-inset;
   margin-right: @brume-search-inset;
-  padding-left: 11px;
-  padding-right: 11px;
-  border: 1px solid transparent;
-  background: @brume-search-body padding-box, @brume-search-rim border-box;
-  box-shadow: @brume-search-shadow;
-  transition: background 160ms ease-out, box-shadow 160ms ease-out;
-  &:hover {
-    box-shadow: @brume-search-shadow-hover;
-  }
+  padding-left: 12px;
+  padding-right: 12px;
+}
+.thread-search-bar,
+.contact-search-bar,
+.event-search-bar {
+  transition: box-shadow 140ms ease-out;
   &:focus-within {
-    background: linear-gradient(@brume-paper, @brume-paper) padding-box, @brume-search-focus-rim border-box;
-    box-shadow: @brume-search-focus-shadow;
+    box-shadow: @brume-search-focus-ring;
     img[src*='/searchloupe@'] {
       background-color: @accent-primary;
     }
   }
-}
-// Fenêtre inactive : la matière reste, le relief disparaît (comme les capsules de la barre).
-body.is-blurred .toolbar-ThreadList .thread-search-bar {
-  box-shadow: none;
 }
 
 // Loupe et bouton d'effacement : images de Mailspring affichées telles quelles (loupe
@@ -252,5 +249,33 @@ select:not(.RichEditor-toolbar select) {
     height: auto;
     padding: 4px;
     background-image: none;
+  }
+}
+
+// Listes "texte" de Mailspring 2 (réglages, règles de tri) : un libellé suivi d'un chevron,
+// un fond au survol. La règle précédente y ajoutait sa pastille et son chevron, d'où deux
+// chevrons. On garde le dessin de la base, aux rayons et aux teintes du thème.
+.text-select {
+  border-radius: @brume-radius-xs;
+  select:not(.RichEditor-toolbar select) {
+    height: auto;
+    padding: 0 14px 0 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    line-height: inherit;
+    &:hover:not(:disabled),
+    &:focus,
+    &:focus-visible {
+      background: transparent;
+      box-shadow: none;
+    }
+  }
+  &:hover {
+    background: @brume-fill-subtle;
+    box-shadow: 0 0 0 4px @brume-fill-subtle;
+  }
+  &:has(select:focus-visible) {
+    box-shadow: 0 0 0 4px @brume-accent-ring;
   }
 }

@@ -42,7 +42,12 @@
   }
   .list-container .list-item::before,
   .outline-view .item,
-  body.platform-darwin .sheet-toolbar .btn-toolbar {
+  body.platform-darwin .sheet-toolbar .btn-toolbar,
+  .outline-view .heading .collapse-button,
+  .outline-view .heading .add-item-button,
+  .sheet-toolbar .toolbar-activity .activity-toolbar-icon,
+  .calendar-source-list .toggle-wrap,
+  .calendar-source-list .mini-month-view .header .btn-ghost {
     transition: none;
   }
 }
@@ -58,7 +63,7 @@
   }
   // Cartes et listes à filet discret : filet renforcé.
   .nylas-attachment-item.file-attachment-item,
-  .event-wrapper,
+  .event-wrapper .event-invitation,
   .nylas-editable-list .items-wrapper,
   .nylas-editable-list .buttons-wrapper,
   .preferences-wrap .container-accounts .accounts-content .account-details,
@@ -72,10 +77,11 @@
   .thread-list-wide .brume-sender {
     color: @text-color-subtle;
   }
-  // Lentille : bordure pleine à la place du dégradé, fond uni.
-  .toolbar-ThreadList .thread-search-bar:not(:focus-within) {
-    border-color: fade(@brume-ink, 40%);
-    background: @brume-paper;
+  // Champs de recherche : filet plein.
+  .thread-search-bar:not(:focus-within),
+  .contact-search-bar:not(:focus-within),
+  .event-search-bar:not(:focus-within) {
+    box-shadow: 0 0 0 1px fade(@brume-ink, 40%);
   }
   img[src*='/searchclear@'],
   .mail-important-icon {
@@ -98,6 +104,22 @@
   }
   #message-list .message-item-wrap .message-item-white-wrap {
     box-shadow: 0 0 0 1px fade(@brume-ink, 25%);
+  }
+  // Mailspring 2 : rail, semaine du mini-calendrier, bouton de création, bascules de la
+  // barre et groupes de réglages. Filets pris sur le texte fort de la barre latérale
+  // (encre dans Brume, blanc sur l'ardoise).
+  .nav-rail .nav-rail-item.active,
+  .calendar-source-list .mini-month-view .day-grid .visible-range {
+    box-shadow: inset 0 0 0 1px fade(@brume-sidebar-strong, 40%);
+  }
+  body.platform-darwin .sheet-toolbar .btn-toolbar.item-compose {
+    box-shadow: 0 0 0 1px fade(@brume-sidebar-strong, 45%);
+  }
+  .sheet-toolbar .btn-ghost[aria-pressed='true'] {
+    box-shadow: inset 0 0 0 1px fade(@brume-ink, 40%);
+  }
+  .settings-group {
+    border-color: fade(@brume-ink, 40%);
   }
   .RichEditor-toolbar .inner,
   .composer-inner-wrap .composer-action-bar-content {

@@ -185,20 +185,40 @@
   }
   .profile-photo .default-profile-image {
     background-image: none;
-    box-shadow: none;
     font-weight: @font-weight-medium;
   }
 }
 
+// Monogrammes (initiales sur couleur), fiche et liste des contacts : Mailspring tire des
+// couleurs saturées qui crient à côté du pastel. Un voile blanc les adoucit sans perdre la
+// teinte de chaque contact ; les initiales passent à l'encre. Les vraies photos (calque
+// au-dessus du fond) ne sont pas touchées.
+.contact-profile-photo .profile-photo .default-profile-image,
+.contact-list-row .contact-list-avatar {
+  // !important : la fiche des contacts retire l'ombre avec un sélecteur plus précis.
+  box-shadow: inset 0 0 0 200px fade(@brume-paper, 50%) !important;
+  color: fade(@brume-ink, 78%);
+  .layer {
+    color: inherit;
+  }
+}
+
 //===================== Carte d'invitation =============================//
-// Carte à un seul filet ; icône de calendrier rouge remplacée par le pictogramme au
-// trait ; réponses en capsules teintées (sauge, rose, pêche) au lieu d'aplats pleins à
-// texte blanc.
+// Mailspring 2 : la carte est le bloc teinté `.event-invitation`, posé dans le cadre
+// `.event-wrapper`. Le cadre reste transparent (son filet et son fond blanc doublaient la
+// carte, avec des rayons différents) ; la carte prend le rayon et la teinte douce du thème.
+// Les règles `.event-header` et `.event-body` plus bas visent la carte de Mailspring 1.26.
 .event-wrapper {
   border: 0;
   border-radius: @brume-radius-m;
-  background: @brume-paper;
-  box-shadow: 0 0 0 1px @brume-hairline-strong;
+  background: transparent;
+  box-shadow: none;
+
+  .event-invitation {
+    border-radius: @brume-radius-m;
+    background: @brume-accent-softer;
+    box-shadow: inset 0 0 0 0.5px @brume-hairline;
+  }
 
   .event-header {
     display: flex;

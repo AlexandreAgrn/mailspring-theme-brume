@@ -244,17 +244,75 @@ body .account-sidebar .sidebar-activity {
     line-height: 1;
     font-weight: @font-weight-semi-bold;
     letter-spacing: 0;
+    .text {
+      flex: 0 1 auto;
+    }
+
+    // Replier une section (comptes de la barre latérale, carnets des contacts...) et
+    // ajouter un dossier : deux disques de 20pt au bout de l'intitulé. Mailspring 2 met dans le bouton de repli un triangle, que la
+    // règle des lignes plus bas plaçait en absolu sur toute la hauteur de la barre : le
+    // bouton n'avait plus de taille, impossible de rouvrir une section repliée.
+    .collapse-button,
     .add-item-button {
-      margin-right: 0;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      min-width: 0;
+      margin: 0 0 0 2px;
+      border-radius: 50%;
+      transition: background 120ms ease-out;
+      &:hover {
+        background: @brume-sidebar-hover;
+      }
+    }
+    .collapse-button {
+      margin-left: auto;
+      color: @brume-sidebar-heading;
+      .disclosure-triangle {
+        position: static;
+        width: auto;
+        padding: 0;
+        div {
+          transform-origin: 50% 50%;
+        }
+      }
+    }
+    .add-item-button {
       img {
         background: @brume-sidebar-heading;
       }
     }
-    .collapse-button {
-      color: @brume-sidebar-heading;
-      margin-right: 0;
-      min-width: 0;
+    // Sans bouton de repli, le bouton d'ajout passe seul au bout de l'intitulé.
+    .text + .add-item-button {
+      margin-left: auto;
     }
+
+    // Tout l'intitulé replie la section, comme dans Mail : la zone de clic du bouton de
+    // repli (pseudo-élément) couvre l'intitulé, et son survol allume le disque du
+    // triangle. Le bouton d'ajout reste au-dessus. Mailspring ne réagit qu'au clic sur
+    // le triangle. Contrepartie : l'infobulle de l'adresse tronquée ne s'affiche plus.
+    &:has(.collapse-button) {
+      position: relative;
+      cursor: default;
+    }
+    .collapse-button::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+    .add-item-button {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  // Toujours visibles (la base ne les montre qu'au survol de la section) : on voit d'un
+  // coup d'oeil qu'une section se replie et qu'on peut y ajouter un dossier.
+  .heading .collapse-button,
+  .heading .add-item-button {
+    display: flex;
   }
 
   // Windows et Linux : avec une hauteur de ligne de 1, le bas des jambages (y, g, p)
@@ -272,7 +330,16 @@ body .account-sidebar .sidebar-activity {
     margin: 1px @brume-sidebar-pill-inset;
   }
 
-  .disclosure-triangle {
+  .disclosure-triangle div {
+    border-left-color: @brume-sidebar-heading;
+    border-top-width: 3.5px;
+    border-bottom-width: 3.5px;
+    border-left-width: 6px;
+  }
+
+  // Triangles des lignes (dossiers à sous-dossiers) : dans la pastille, sur la colonne
+  // de départ. Limité aux lignes : celui des intitulés est dans le flux (plus haut).
+  .item-container .disclosure-triangle {
     position: absolute;
     z-index: 1;
     top: 0;
@@ -442,7 +509,10 @@ body .account-sidebar .sidebar-activity {
 .sheet-toolbar:has(+ .nav-rail-frame) .sheet-toolbar-container {
   background: @brume-sidebar-bg;
 }
+// Premier élément à 8pt sous la barre d'outils (marge des pastilles) : collé à la barre,
+// sa pastille semblait recouverte par elle.
 .nav-rail {
+  padding-top: @brume-sidebar-pill-inset;
   background-color: @brume-sidebar-bg;
   .nav-rail-item {
     border-radius: @brume-sidebar-pill-radius;

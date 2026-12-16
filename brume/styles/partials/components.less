@@ -3,9 +3,12 @@
 // noirs). Uniquement des jetons du thème.
 
 //===================== Suggestions de la recherche =====================//
-// Calque flottant : même verre que les popovers.
+// Calque flottant : verre des popovers, plus couvrant (@brume-glass-fill-dense). Il se
+// pose sur les lignes de la liste, du texte serré au même corps que les suggestions :
+// à 72%, les deux se lisaient l'un dans l'autre là où le flou ne prend pas.
 .thread-search-bar .suggestions {
   .brume-glass();
+  background-color: @brume-glass-fill-dense;
   top: @toolbar-btn-height-darwin + 6px;
   padding: 6px 0 0;
   border-radius: @brume-radius-l;
@@ -548,17 +551,137 @@ body .preferences-wrap .container-preference-tabs {
   .account-label {
     color: @brume-sidebar-heading;
   }
-  // Mini-calendrier : carte blanche aux coins du thème, sur toutes les surfaces.
-  .mini-month-view {
-    border: 0;
-    border-radius: @brume-radius-l;
-    box-shadow: @brume-card-shadow;
-    overflow: hidden;
+  // Mini-calendrier : posé sur la barre latérale, dans sa grammaire. Mailspring 2 le rend
+  // transparent ; une carte blanche y faisait un bloc trop lourd. Lignes de 28pt (au lieu
+  // de lignes qui grandissent avec la largeur), semaine affichée en pastille de sélection
+  // de la barre, jour courant en disque d'accent comme les compteurs pleins.
+  .mini-month-view-wrap {
+    padding: 14px @brume-sidebar-pill-inset 18px;
   }
-  // Jour courant : la base prend l'accent "encre" (corail profond dans Ardoise),
-  // illisible sur la barre sombre. Accent de la barre latérale, lisible sur les deux.
-  .mini-month-view .day-grid .day.today {
-    color: @brume-sidebar-selected-icon;
+
+  // Agendas : intitulés et lignes sur les colonnes de la barre latérale (intitulé à 16pt,
+  // case de couleur à 32pt, comme les icônes des dossiers), lignes en pastilles au survol.
+  .calendar-source-list-wrap {
+    padding: 0 @brume-sidebar-pill-inset 12px;
+    .heading {
+      padding-left: @brume-sidebar-pad;
+      padding-right: @brume-sidebar-pad;
+    }
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      height: 28px;
+      margin: 1px 0 0;
+      padding: 0 @brume-sidebar-pad 0 (@brume-sidebar-pad + @brume-sidebar-glyph);
+      border-radius: @brume-sidebar-pill-radius;
+      transition: background-color 120ms ease-out;
+      &:hover {
+        background-color: @brume-sidebar-hover;
+      }
+      label {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        padding-left: 8px;
+      }
+    }
+    .colored-checkbox {
+      top: 0;
+      flex: 0 0 auto;
+    }
+  }
+  .mini-month-view {
+    min-height: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    color: @brume-sidebar-text;
+
+    .header {
+      padding: 0 4px 10px 8px;
+      .month-title {
+        color: @brume-sidebar-strong;
+        font-size: @font-size;
+        font-weight: @font-weight-semi-bold;
+      }
+      .btn-ghost {
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        color: @brume-sidebar-heading;
+        transition: background 120ms ease-out, color 120ms ease-out;
+        &:hover {
+          background: @brume-sidebar-hover;
+          color: @brume-sidebar-strong;
+        }
+      }
+    }
+
+    .legend {
+      padding: 0 0 4px;
+      .weekday {
+        color: @brume-sidebar-heading;
+        opacity: 1;
+        font-size: 10px;
+        font-weight: @font-weight-semi-bold;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+      }
+    }
+
+    .day-grid {
+      flex: none;
+      aspect-ratio: auto;
+      .week {
+        flex: none;
+        height: 28px;
+        min-height: 0;
+      }
+      .visible-range {
+        border-radius: @brume-sidebar-pill-radius;
+        background: @brume-sidebar-selected-bg;
+        box-shadow: inset 0 1px 0 @brume-sidebar-selected-rim;
+      }
+      .day {
+        min-height: 0;
+        color: @brume-sidebar-text;
+        opacity: 0.4;
+        font-size: @font-size-smaller;
+        font-weight: @font-weight-normal;
+        font-variant-numeric: tabular-nums;
+        border-radius: @brume-sidebar-pill-radius;
+        &.cur-month {
+          color: @brume-sidebar-text;
+          opacity: 1;
+        }
+        &:hover {
+          background: @brume-sidebar-hover;
+        }
+        &.cur-day:not(:hover) {
+          background: transparent;
+        }
+        // Disque derrière le chiffre : isolation pour qu'il passe sous le texte sans
+        // passer sous la bande de la semaine.
+        &.today {
+          isolation: isolate;
+          color: @brume-on-accent;
+          font-weight: @font-weight-semi-bold;
+          opacity: 1;
+          &::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            top: 50%;
+            left: 50%;
+            width: 24px;
+            height: 24px;
+            margin: -12px 0 0 -12px;
+            border-radius: 50%;
+            background: @brume-accent;
+          }
+        }
+      }
+    }
   }
 }
 
@@ -567,9 +690,19 @@ body .preferences-wrap .container-preference-tabs {
 // remplies de 26pt, sans contour, comme "Unsubscribe" qui les rejoint sur cette ligne.
 @brume-header-control: 26px;
 
+// Expéditeur à côté de la date : sans largeur minimale, il se casait dans le moindre
+// espace laissé par la date (26pt en colonne étroite) et son nom passait sous elle. Avec
+// 140pt minimum, il passe à la ligne suivante quand la place manque.
+#message-list .message-header .from-participants {
+  min-width: 140px;
+}
+
 #message-list .message-header .message-header-right {
   top: 0;
   height: auto;
+  // Ne passe jamais sous le chevron du détail (20pt + 6pt à gauche de l'en-tête) : en
+  // colonne étroite, la date complète passe sur deux lignes à côté du chevron.
+  max-width: calc(~'100% - 26px');
   margin-top: -3px; // centre les capsules de 26pt sur la ligne du nom (21pt)
   align-items: center;
   gap: 6px;
