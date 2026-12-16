@@ -1,113 +1,117 @@
 # Brume
 
-Thème clair pour Mailspring : minimaliste, pastel, aligné sur le langage Liquid Glass de macOS 26.
+A light theme for Mailspring: minimal, pastel, designed around the Liquid Glass language of macOS 26.
 
-## Installation
+## Install
 
-1. Menu Mailspring > Install Theme..., puis choisir le dossier `brume` (Mailspring le copie dans ses paquets).
-2. Menu Mailspring > Change Theme..., puis "Brume". En mode automatique (clair/sombre selon le système), le choisir comme thème clair dans Préférences > Apparence.
+1. **Mailspring > Install Theme...**, then select the `brume` folder (Mailspring copies it into its packages).
+2. **Preferences > Appearance** (or **Mailspring > Change Theme...**), then "Brume". With "Switch themes with the system", set it as the light theme.
+3. **Quit Mailspring completely (Cmd+Q) and relaunch it.** Mailspring keeps a preloaded composer window that only sees the themes present when it opened: without a restart, the first "New Message" window shows the default theme.
 
-**Après l'installation, quitter complètement Mailspring (Cmd+Q) et le relancer.** Mailspring garde une fenêtre de composition préchargée qui ne voit que les thèmes présents à son ouverture : sans redémarrage, la première fenêtre "New Message" s'affiche avec le thème par défaut.
+Built and tested on Mailspring 2.0.2. On Mailspring 1.26, keep version 2.4.1.
 
-Pour itérer : modifier les fichiers copiés dans `~/Library/Application Support/Mailspring/packages/brume/styles`, puis menu Developer > Reload.
+To iterate on the theme: edit the installed copy in `~/Library/Application Support/Mailspring/packages/brume/styles`, then **Developer > Reload**.
 
-## Principes
+## Principles
 
-| Principe Liquid Glass | Traduction dans Brume |
+| Liquid Glass principle | In Brume |
 |---|---|
-| Le verre est réservé aux calques flottants | Popovers, menus, suggestions de recherche : verre clair flouté. Le contenu (liste, messages) reste opaque. |
-| Pas de verre sur du verre | Les fonds internes des menus sont neutralisés dans les calques de verre. |
-| Rayons concentriques | Échelle unique 6 / 8 / 10 / 14 / 20pt + capsule ; rayon intérieur = rayon extérieur - marge (calque 14, marge 6, pastille 8 ; plateau 14, marge 4, bouton 10). |
-| Contenu jusqu'au bord, pas de séparateurs durs | Chaque segment de la barre d'outils prend la teinte de sa colonne ; plus de filet sous la barre. |
-| Contrôles en capsule | Boutons, recherche, jetons, bouton Envoyer, expéditeur du composeur, interrupteurs, toast "annuler". |
-| Barres d'outils flottantes | Composeur : mise en forme dans une bulle qui reste visible au défilement (sans sautillement), actions dans une capsule posée en bas. |
-| Boutons de fenêtre centrés | Centrés sur l'axe de la barre d'outils, marge gauche égale à la marge verticale (16pt). |
-| Accent rare | Pervenche, réservé à la sélection, au bouton principal et aux liens. |
-| Réglages d'accessibilité prioritaires | Réduire la transparence, réduire les animations, augmenter le contraste. |
+| Glass is for floating layers only | Popovers, menus, search suggestions: frosted light glass. Content (list, messages) stays opaque. |
+| No glass on glass | Inner backgrounds of menus are cleared inside glass layers. |
+| Concentric radii | A single scale, 6 / 8 / 10 / 14 / 20pt plus capsules; inner radius = outer radius - inset (layer 14, inset 6, pill 8). |
+| Content to the edge, no hard separators | Content meets the toolbar with no frame or line; in the side panels, inset dividers inside cards. |
+| Capsule controls | Buttons, search, tokens, Send button, composer sender, switches, Undo toast. |
+| Calm toolbars | Composer: the formatting bar is a line of the header, under the subject, and stays in view while scrolling (without jumping); the actions sit in a capsule at the bottom. |
+| Centered window buttons | Centered on the toolbar axis, left margin equal to the vertical margin (16pt). |
+| Rare accent | Periwinkle, kept for selection, the primary button, links and search operators. |
+| One surface for the chrome | Mailspring 2: navigation rail, sidebars and toolbar on the sidebar's tint, across the full width and in every section; capsules and search fields in the bar's glass (`@brume-chrome-*`). |
+| Restrained motion | Short responses to gestures (press, star, drop, opening a thread, empty page), CSS only, opacity and transform only; nothing while scrolling. |
+| System accessibility settings come first | Reduce transparency, Reduce motion, Increase contrast. |
 
 ## Palette
 
-| Rôle | Couleur | Contraste |
+| Role | Color | Contrast |
 |---|---|---|
-| Texte | `#1f2230` | 15,8:1 sur blanc |
-| Texte secondaire | encre à 72% | 5,9:1 |
-| Texte tertiaire, icônes | encre à 64% | 4,5:1 sur toutes les surfaces claires |
-| Accent (encre) | `#5558c8` | 5,8:1 sur blanc |
-| Surface chrome | `#f2f1f8` | |
-| Contenu | `#ffffff` | |
-| Lecture | `#f7f7fb` | |
-| Sauge, pêche, rose, ciel | `#2e7a55`, `#a2561f`, `#b13a4e`, `#2d6c9c` | AA sur blanc |
-| Sauge et pêche foncées | `@brume-sage-strong`, `@brume-peach-strong` | AA sur leurs aplats pastel |
+| Text | `#1f2230` | 15.8:1 on white |
+| Secondary text | ink at 72% | 5.9:1 |
+| Tertiary text, icons | ink at 64% | 4.5:1 on every light surface |
+| Accent (ink) | `#5558c8` | 5.8:1 on white |
+| Chrome surface | `#f2f1f8` | |
+| Content | `#ffffff` | |
+| Reading | `#f7f7fb` | |
+| Sage, peach, rose, sky | `#2e7a55`, `#a2561f`, `#b13a4e`, `#2d6c9c` | AA on white |
+| Dark sage and peach | `@brume-sage-strong`, `@brume-peach-strong` | AA on their pastel fills |
 
-Les aplats pastel (sélection, survol) sont calculés à partir de l'accent avec `color-mix()` : changer l'accent recolore tout.
+Pastel fills (selection, hover) are computed from the accent with `color-mix()`: changing the accent recolors everything.
 
-## Personnalisation
+## Customize
 
-- **Largeur de la barre latérale** : `@brume-sidebar-min-width` et `@brume-sidebar-max-width` (200 à 420pt, contre 165 à 250pt d'origine). **Hauteur des lignes** de la liste : `@brume-thread-row-wide` et `@brume-thread-row-narrow`. Mailspring lit ces valeurs au démarrage : il faut le relancer après les avoir changées.
-
-- **Accent** : `@brume-accent` dans `styles/ui-variables.less`.
-- **Suivre l'accent de macOS** : dans `styles/index.less`, remplacer `--brume-accent: @brume-accent;` par `--brume-accent: var(--system-accent, @{brume-accent});`. Aplats, bouton principal et anneaux de focus suivront.
-- **Opacité du verre** : `@brume-glass-fill` (72% par défaut).
+- **Sidebar width**: `@brume-sidebar-min-width` and `@brume-sidebar-max-width` (200 to 420pt, instead of 165 to 250pt). **Row height** of the list: `@brume-thread-row-wide` and `@brume-thread-row-narrow`. Mailspring reads these values at startup: relaunch it after changing them.
+- **Accent**: `@brume-accent` in `styles/ui-variables.less`.
+- **Follow the macOS accent color**: in `styles/index.less`, replace `--brume-accent: @brume-accent;` with `--brume-accent: var(--system-accent, @{brume-accent});`. Fills, the primary button and focus rings will follow.
+- **Glass opacity**: `@brume-glass-fill` (72% by default) and `@brume-glass-fill-dense` (92%, search suggestions).
 
 ## Design system
 
-Toutes les règles (`styles/partials/`) n'utilisent que des jetons définis dans `styles/ui-variables.less`. Une variante de couleur ne redéfinit que des jetons : c'est ainsi qu'est construit Brume Ardoise, dont les règles sont strictement celles de Brume.
+Every rule (`styles/partials/`) uses only tokens defined in `styles/ui-variables.less`. A color variant only redefines tokens: that is how Brume Ardoise is built, and its rules are exactly Brume's.
 
-| Famille | Jetons |
+| Family | Tokens |
 |---|---|
-| Palette | `@brume-ink`, `@brume-canvas`, `@brume-paper`, `@brume-mist`, `@brume-accent`, `@brume-accent-ink`, `@brume-on-accent`, encres pastel (`@brume-sage`, `@brume-rose`...) |
-| Neutres | `@brume-fill-subtle` (4%), `@brume-fill` (6%), `@brume-fill-opaque`, `-opaque-strong`, `-opaque-pressed`, `@brume-hairline` (8%), `@brume-hairline-strong` (14%), `@brume-icon` (64%), `@brume-control-border` (30%), `@brume-scroll` |
-| Accent dérivé | `@brume-accent-soft`, `@brume-accent-softer`, `@brume-accent-sidebar`, `@brume-accent-ring` (calculés à l'exécution depuis `--brume-accent`) |
-| Rayons | `@brume-radius-xs` 6, `-s` 8, `-m` 10, `-l` 14, `-xl` 20, `@brume-capsule` |
-| Pictogrammes | `@brume-glyph-*` : trait fin de 1,2pt à la taille d'affichage, grille 24, en masque (la couleur vient du fond de l'élément) |
-| Ombres | `@brume-ring`, `@brume-card-shadow`, `@brume-card-shadow-down`, `@brume-capsule-edge`, `@brume-glass-*` |
-| Barre latérale | `@brume-sidebar-*` (fond, texte, icônes, compteurs, survol, sélection, glisser-déposer, carte d'activité, roue de progression, alerte hors ligne), `@brume-toolbar-bg`, `@brume-compose-*` |
+| Palette | `@brume-ink`, `@brume-canvas`, `@brume-paper`, `@brume-mist`, `@brume-accent`, `@brume-accent-ink`, `@brume-on-accent`, pastel inks (`@brume-sage`, `@brume-rose`...) |
+| Neutrals | `@brume-fill-subtle` (4%), `@brume-fill` (6%), `@brume-fill-opaque`, `-opaque-strong`, `-opaque-pressed`, `@brume-hairline` (8%), `@brume-hairline-strong` (14%), `@brume-icon` (64%), `@brume-control-border` (30%), `@brume-scroll` |
+| Derived accent | `@brume-accent-soft`, `@brume-accent-softer`, `@brume-accent-sidebar`, `@brume-accent-ring` (computed at runtime from `--brume-accent`), `@brume-search-focus-ring` |
+| Radii | `@brume-radius-xs` 6, `-s` 8, `-m` 10, `-l` 14, `-xl` 20, `@brume-capsule` |
+| Glyphs | `@brume-glyph-*`: 1.2pt thin stroke at display size, 24 grid, used as masks (the color comes from the element's background) |
+| Shadows | `@brume-ring`, `@brume-card-shadow`, `@brume-card-shadow-down`, `@brume-capsule-edge`, `@brume-glass-*` |
+| Sidebar and chrome | `@brume-sidebar-*` (background, text, icons, counters, hover, selection, drag and drop, activity card, spinner, offline badge), `@brume-toolbar-bg` (detached windows), `@brume-compose-*` (create button), `@brume-chrome-*` (capsules, search fields, operators and clear button on the rail-colored toolbar) |
 | Menus | `@brume-menu-selected-bg`, `-text`, `-secondary` |
-| Dimensions | `@brume-sidebar-gutter` 16, `-pill-inset` 8, `-row-height` 32, bornes de largeur, hauteurs de lignes de la liste |
+| Dimensions | `@brume-sidebar-gutter` 16, `-pill-inset` 8, `-row-height` 32, width bounds, list row heights |
 
 ## Structure
 
 ```
 lib/
-  main.js                  désélection au clic, bouton de relève du courrier
+  main.js                  click to deselect, sync button, sender address in Spam
 styles/
-  ui-variables.less        jetons uniquement (importé par tout Mailspring)
-  theme-colors.less        couleurs de l'aperçu dans le sélecteur de thèmes
-  index.less               point d'entrée
+  ui-variables.less        tokens only (imported by all of Mailspring)
+  theme-colors.less        colors of the preview in the theme picker
+  index.less               entry point
   partials/
-    glass.less             calques flottants, menus
-    surfaces.less          dimensions, teintes des colonnes, défilement
-    toolbar.less           barre d'outils, boutons de fenêtre, bouton de composition
-    sidebar.less           barre latérale, rail, sélecteur de compte
-    thread-list.less       pastilles, séparateurs, cases, point "non lu", balayage
-    message-list.less      cartes de message, zone de réponse, fiche contact
-    controls.less          boutons, champs, focus, recherche
-    composer.less          fenêtre "New Message" et réponses intégrées
-    components.less        suggestions, jetons, pièces jointes, toasts, bandeaux,
-                           reporter, interrupteurs, préférences, calendrier
-    glyphs.less            pictogrammes au trait fin (généré, une variable par taille)
-    icons.less             remplacement des icônes de Mailspring par ces pictogrammes
-    features.less          fonctions de Mailspring : invitations, bandeaux, recherche
-                           dans le fil, correcteur, envoi différé, dossiers vides
-    preferences.less       listes et panneaux des Préférences, choix du thème,
-                           fenêtres Pro, didacticiel
-    accessibility.less     préférences système
+    glass.less             floating layers, menus
+    surfaces.less          dimensions, column tints, the main window's toolbar
+                           (.brume-on-chrome()), scrolling
+    toolbar.less           toolbar, window buttons, create button, activity bell
+    sidebar.less           sidebar, rail, collapsible section titles, account switcher
+    thread-list.less       pills, separators, checkboxes, unread dot, swipe
+    message-list.less      message cards, reply area, side panels
+    controls.less          buttons, fields, focus, search
+    composer.less          "New Message" window and inline replies
+    components.less        suggestions, tokens, attachments, toasts, banners,
+                           snooze, switches, preferences, mini month
+    glyphs.less            thin-stroke glyphs (generated, one variable per size)
+    icons.less             Mailspring's icons replaced by these glyphs
+    features.less          Mailspring features: invitations, banners, find in
+                           thread, spell check, send later, empty folders
+    preferences.less       Preferences lists and panels, theme picker, Pro
+                           windows, tutorial
+    motion.less            motion: capsule press, star, drop, entrances
+    accessibility.less     system settings
 ```
 
-## Comportement
+## Behavior
 
-Un clic dans la zone vide de la liste ferme le message ouvert et décoche la sélection ; un clic ailleurs dans la fenêtre retire le cadre du curseur clavier. Mailspring ne gère pas ces clics.
+A click in the empty area of the list closes the open message and clears the selection; a click elsewhere in the window removes the keyboard cursor frame. Mailspring does not handle these clicks.
 
-Un bouton "Sync New Mail Now" s'ajoute en haut à droite de la fenêtre (au bout du ruban de la recherche en disposition liste) : il envoie la même commande que F5.
+A "Sync New Mail Now" button is added at the top right of the window (at the end of the search ribbon in list layout): it sends the same command as F5.
 
-Dans les indésirables (Spam, Junk), et seulement là, l'adresse de l'expéditeur s'affiche sous son nom : partie avant l'arobase atténuée, domaine en gras. Trop longue, l'adresse s'efface en fondu par son début et la fin du domaine reste lisible ; l'adresse complète est dans l'infobulle. Uniquement en affichage large (mode liste, ou liste de plus de 540pt) : l'affichage étroit de Mailspring n'a pas d'emplacement pour elle.
+In Spam (Junk), and only there, the sender's address shows under their name: local part muted, domain in bold. When it is too long, the address fades out from its start and the end of the domain stays readable; the full address is in the tooltip. Wide layout only (list mode, or a list wider than 540pt): Mailspring's narrow layout has no room for it.
 
-Ces trois comportements sont les seuls qui passent par du code (`lib/main.js`, chargé à l'activation du thème et retiré quand on en change).
+These three behaviors are the only ones that need code (`lib/main.js`, loaded when the theme is activated and removed when you switch themes).
 
-## Limites connues
+## Known limitations
 
-- La fenêtre de Mailspring est opaque : le bureau ne transparaît pas derrière la barre latérale, contrairement aux apps natives. Un thème ne peut pas activer la vibrance d'Electron.
-- Pas de réfraction (effet "lentille") : CSS ne sait faire que du flou, ce qui reste plus lisible de toute façon.
-- Corps des e-mails non retouchés : Mailspring les affiche dans un cadre isolé que les thèmes n'atteignent pas.
-- Fenêtre de configuration d'un compte : Mailspring y désactive volontairement les thèmes.
-- Pensé pour macOS. Sous Windows et Linux, il fonctionne mais les capsules de la barre d'outils sont propres à macOS.
+- Mailspring's window is opaque: the desktop does not show through the sidebar, unlike native apps. A theme cannot turn on Electron's vibrancy.
+- No refraction ("lens" effect): CSS can only blur, which stays more readable anyway.
+- Email bodies are untouched: Mailspring shows them in an isolated frame that themes cannot reach.
+- Account setup window: Mailspring turns themes off there on purpose.
+- Designed for macOS. On Windows and Linux it works, but the toolbar capsules are macOS only.

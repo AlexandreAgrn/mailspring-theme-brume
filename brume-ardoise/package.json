@@ -4,7 +4,7 @@
   "theme": "ui",
   "main": "./lib/main",
   "version": "2.4.1",
-  "description": "Variante de Brume à barre latérale sombre, inspirée de Darkside, alignée sur Liquid Glass (macOS 26+).",
+  "description": "Brume with a slate sidebar and a coral accent, inspired by Darkside, designed around Apple's Liquid Glass (macOS 26).",
   "license": "MIT",
   "engines": {
     "mailspring": "*"

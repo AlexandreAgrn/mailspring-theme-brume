@@ -1,49 +1,52 @@
 # Brume Ardoise
 
-Variante de couleur de Brume pour Mailspring : la barre latérale ardoise et l'accent corail de Darkside. Les règles sont strictement celles de Brume ; seuls des jetons de couleur changent.
+A color variant of Brume for Mailspring: the slate sidebar and coral accent of Darkside. Its rules are exactly Brume's; only color tokens change.
 
-## Installation
+## Install
 
-1. Menu Mailspring > Install Theme..., puis choisir le dossier `brume-ardoise`.
-2. Menu Mailspring > Change Theme..., puis "Brume Ardoise".
-3. **Quitter complètement Mailspring (Cmd+Q) et le relancer**, sinon la première fenêtre "New Message" garde le thème par défaut.
+1. **Mailspring > Install Theme...**, then select the `brume-ardoise` folder.
+2. **Preferences > Appearance** (or **Mailspring > Change Theme...**), then "Brume Ardoise".
+3. **Quit Mailspring completely (Cmd+Q) and relaunch it**, or the first "New Message" window keeps the default theme.
 
-Brume et Brume Ardoise s'installent côte à côte : on bascule de l'un à l'autre depuis Change Theme....
+Built and tested on Mailspring 2.0.2. On Mailspring 1.26, keep version 2.4.1.
 
-## Ce qui change par rapport à Brume
+Brume and Brume Ardoise can be installed side by side: switch from one to the other with Change Theme....
 
-Uniquement des couleurs, toutes redéfinies dans le bloc "Ardoise" à la fin de `styles/ui-variables.less` :
+## What differs from Brume
 
-- barre latérale et sa portion de barre d'outils en ardoise `#2f2e42` (Darkside), texte clair, sélection blanche sur pastille translucide, icône sélectionnée et compteurs en corail (compteur de la ligne sélectionnée en blanc) ;
-- accent corail : pastel pour les aplats, profond pour le texte sur fond clair ;
-- barre d'outils blanche comme la liste, lecture teintée d'ardoise (`#f5f5f7`) ;
-- menus : sélection en aplat corail doux et texte encre (le corail pastel ne supporte pas le texte blanc).
+Colors only, all redefined in the "Ardoise" block at the end of `styles/ui-variables.less`:
 
-Géométrie, typographie, marges, rayons, ombres et comportement sont identiques à Brume, élément par élément.
+- sidebar, navigation rail and toolbar (full width) in Darkside's slate `#2f2e42`, light text, white selection on a translucent pill, selected icon and counters in coral (the selected row's counter in white);
+- toolbar capsules and search fields in dark glass, with search operators and the focused magnifier in a lighter coral (4.9:1 on the field);
+- the create button (New Message, New Event, New Contact) as a coral-tinted capsule with a coral icon and a white label;
+- coral accent: pastel for fills, deep for text on light backgrounds;
+- reading pane and side panels tinted with slate (`#f5f5f7`);
+- menus: selection as a soft coral fill with ink text (pastel coral cannot carry white text).
+
+Geometry, typography, margins, radii, shadows and behavior are identical to Brume, element by element.
 
 ## Palette
 
-| Rôle | Couleur | Contraste |
+| Role | Color | Contrast |
 |---|---|---|
-| Barre latérale | `#2f2e42` | |
-| Texte de la barre latérale | `#b9b8cc` | 6,8:1 sur la barre latérale |
-| Intitulés de la barre latérale | `#b9b8cc` à 78% | 4,5:1 sur la barre latérale |
-| Sélection | blanc | 13,2:1 |
-| Corail pastel (aplats) | `#f0937a` | 5,8:1 avec le texte ardoise posé dessus |
-| Corail profond (texte sur clair) | `#b24e37` | 5,2:1 sur blanc |
-| Lecture | `#f5f5f7` | |
+| Sidebar | `#2f2e42` | |
+| Sidebar text | `#b9b8cc` | 6.8:1 on the sidebar |
+| Sidebar headings | `#b9b8cc` at 78% | 4.5:1 on the sidebar |
+| Selection | white | 13.2:1 |
+| Pastel coral (fills, accents on slate) | `#f0937a` | 5.8:1 with slate text on it, 5.8:1 on the sidebar |
+| Deep coral (text on light) | `#b24e37` | 5.2:1 on white |
+| Reading | `#f5f5f7` | |
 
-Le corail pastel ne porte jamais de texte blanc (2,3:1, illisible) : le bouton Envoyer, les compteurs pleins et les menus utilisent le texte ardoise.
+Pastel coral never carries white text (2.3:1, unreadable): the Send button, filled counters and menus use slate text. Deep coral is never used on the slate (2.5:1).
 
-## Personnalisation
+## Customize
 
-- **Largeur de la barre latérale** : `@brume-sidebar-min-width` et `@brume-sidebar-max-width` (200 à 420pt, contre 165 à 250pt d'origine). **Hauteur des lignes** de la liste : `@brume-thread-row-wide` et `@brume-thread-row-narrow`. Mailspring lit ces valeurs au démarrage : il faut le relancer après les avoir changées.
+- **Sidebar width**: `@brume-sidebar-min-width` and `@brume-sidebar-max-width` (200 to 420pt, instead of 165 to 250pt). **Row height** of the list: `@brume-thread-row-wide` and `@brume-thread-row-narrow`. Mailspring reads these values at startup: relaunch it after changing them.
+- **Colors**: the "Ardoise" block at the end of `styles/ui-variables.less`. The other tokens (geometry, radii, shadows) are documented in Brume's README.
 
-Couleurs : bloc "Ardoise" à la fin de `styles/ui-variables.less`. Le reste des jetons (géométrie, rayons, ombres) est documenté dans le README de Brume.
+Behavior (click to deselect, sync button, sender address in Spam, `lib/main.js`) is the same as in Brume.
 
-Le comportement (désélection au clic, bouton de relève du courrier, adresse de l'expéditeur dans les indésirables, `lib/main.js`) est le même que dans Brume.
+## Known limitations
 
-## Limites connues
-
-- Pas de suivi de l'accent macOS.
-- Les limites de Brume s'appliquent (fenêtre opaque, pas de réfraction).
+- Does not follow the macOS accent color.
+- Brume's limitations apply (opaque window, no refraction).

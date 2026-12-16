@@ -4,7 +4,7 @@
   "theme": "ui",
   "main": "./lib/main",
   "version": "2.4.1",
-  "description": "Thème clair, minimaliste et pastel, aligné sur Liquid Glass (macOS 26+).",
+  "description": "A light, minimal, pastel theme for Mailspring, designed around Apple's Liquid Glass (macOS 26).",
   "license": "MIT",
   "engines": {
     "mailspring": "*"
