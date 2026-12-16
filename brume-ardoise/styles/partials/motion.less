@@ -1,0 +1,397 @@
+// Mouvement : quelques gestes, en CSS seul, de 120 à 320 ms, sans bibliothèque.
+//
+// Règles suivies :
+// - On anime une réponse à un geste (clic, dépôt, ouverture), jamais le défilement.
+// - Rien ne joue au montage d'une ligne de liste : les listes de Mailspring sont
+//   virtualisées, une animation de ligne rejouerait à chaque défilement.
+// - Opacité et transform seulement (composées par le GPU), jamais la hauteur.
+// - "Réduire les animations" (Réglages Système > Accessibilité > Affichage) coupe tout,
+//   en bas de ce fichier.
+
+@brume-ease-out: cubic-bezier(0.2, 0.9, 0.3, 1);
+@brume-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+//============================ Pression =================================//
+
+// Capsules : léger enfoncement à la pression, petit rebond au relâchement. Les segments
+// d'un groupe (Archiver | Spam | Corbeille) restent fixes : un seul segment qui rétrécit
+// casserait la capsule commune.
+.btn:not(.btn-group .btn):not(.btn-bare),
+.nav-rail .nav-rail-item {
+  transition-property: transform, background, background-color, box-shadow, color;
+  transition-duration: 220ms, 140ms, 140ms, 140ms, 140ms;
+  transition-timing-function: @brume-ease-spring, ease-out, ease-out, ease-out, ease-out;
+  &:active {
+    transform: scale(0.95);
+    transition-duration: 90ms, 140ms, 140ms, 140ms, 140ms;
+    transition-timing-function: ease-out;
+  }
+}
+
+// Étoile de la liste des fils : elle se creuse sous le doigt puis rebondit en changeant
+// d'état. Une animation sur l'état "suivi" rejouerait sur chaque ligne en défilant :
+// le rebond vient donc du relâchement, pas de la classe.
+.thread-list .thread-icon[role='button'],
+.draft-list .thread-icon[role='button'] {
+  transition: transform 320ms @brume-ease-spring;
+  &:active {
+    transform: scale(0.7);
+    transition: transform 90ms ease-out;
+  }
+}
+
+//============================ Barre latérale ===========================//
+
+// Triangles de repli : rotation plus douce que la base (90 ms linéaire).
+.outline-view .disclosure-triangle div {
+  transition: transform 200ms @brume-ease-out;
+}
+
+// Dossier survolé pendant un glisser-déposer de fils : la pastille de dépôt "accueille"
+// le glissé. La classe .dropping n'apparaît qu'au survol d'une cible : l'animation joue
+// une fois par dossier survolé.
+@keyframes brume-drop-target {
+  from {
+    transform: scale(0.96);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.outline-view .item-container.dropping .item {
+  animation: brume-drop-target 260ms @brume-ease-spring;
+}
+
+// Réordonner (comptes dans Préférences, règles de tri) : la ligne d'insertion se déploie
+// depuis la gauche au lieu d'apparaître d'un coup.
+@keyframes brume-insertion {
+  from {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+.insertion-point div {
+  transform-origin: left center;
+  animation: brume-insertion 180ms @brume-ease-out;
+}
+
+// Icônes des dossiers : petit geste propre à chaque dossier quand on le choisit (boîte de
+// réception : le courrier tombe dedans ; envoyés : l'avion part et revient ; corbeille :
+// elle tremble, etc.). Joue à l'ajout de .selected, donc au clic, et une fois quand la barre
+// latérale s'affiche avec son dossier courant. Les autres dossiers : un simple rebond.
+@keyframes brume-icon-pop {
+  0% { transform: scale(0.8); }
+  100% { transform: none; }
+}
+@keyframes brume-icon-drop {
+  0% { transform: translateY(-4px); opacity: 0.4; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes brume-icon-fly {
+  0% { transform: none; opacity: 1; }
+  40% { transform: translate(5px, -5px); opacity: 0; }
+  41% { transform: translate(-4px, 4px); opacity: 0; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes brume-icon-ring {
+  0% { transform: rotate(0); }
+  20% { transform: rotate(14deg); }
+  45% { transform: rotate(-10deg); }
+  70% { transform: rotate(6deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes brume-icon-wobble {
+  0% { transform: rotate(0); }
+  25% { transform: rotate(-9deg); }
+  50% { transform: rotate(7deg); }
+  75% { transform: rotate(-4deg); }
+  100% { transform: rotate(0); }
+}
+@keyframes brume-icon-spin {
+  0% { transform: rotate(-72deg) scale(0.7); }
+  100% { transform: none; }
+}
+@keyframes brume-icon-tilt {
+  0% { transform: rotate(-14deg); }
+  100% { transform: none; }
+}
+@keyframes brume-icon-nod {
+  0% { transform: none; }
+  40% { transform: translateY(2px) rotate(-10deg); }
+  100% { transform: none; }
+}
+@keyframes brume-icon-squash {
+  0% { transform: none; }
+  35% { transform: scale(1.12, 0.82); }
+  100% { transform: none; }
+}
+@keyframes brume-icon-pulse {
+  0% { transform: none; }
+  40% { transform: scale(1.18); }
+  100% { transform: none; }
+}
+
+.outline-view .item.selected .icon img.content-mask {
+  animation: brume-icon-pop 420ms @brume-ease-spring;
+  &[src*='/source-list/inbox@'] {
+    animation: brume-icon-drop 380ms @brume-ease-spring;
+  }
+  &[src*='/source-list/archive@'] {
+    animation: brume-icon-squash 420ms ease-out;
+    transform-origin: 50% 100%;
+  }
+  &[src*='/source-list/sent@'] {
+    animation: brume-icon-fly 520ms @brume-ease-out;
+  }
+  &[src*='/source-list/reminders@'] {
+    animation: brume-icon-ring 520ms ease-out;
+    transform-origin: 50% 10%;
+  }
+  &[src*='/source-list/trash@'],
+  &[src*='/source-list/snoozed@'] {
+    animation: brume-icon-wobble 460ms ease-out;
+  }
+  &[src*='/source-list/trash@'] {
+    transform-origin: 50% 100%;
+  }
+  &[src*='/source-list/starred@'] {
+    animation: brume-icon-spin 520ms @brume-ease-spring;
+  }
+  &[src*='/source-list/drafts@'] {
+    animation: brume-icon-tilt 420ms @brume-ease-spring;
+    transform-origin: 50% 90%;
+  }
+  &[src*='/source-list/spam@'],
+  &[src*='/source-list/junk@'] {
+    animation: brume-icon-nod 460ms ease-out;
+  }
+  &[src*='/source-list/unread@'],
+  &[src*='/source-list/important@'] {
+    animation: brume-icon-pulse 380ms ease-out;
+  }
+}
+
+//============================ Apparitions ==============================//
+
+// Fil ouvert : les cartes montent de 6pt en apparaissant. Mailspring pose .ready quand le
+// fil est chargé (souvent dès l'affichage, s'il est en cache) : l'animation joue à chaque
+// ouverture, à l'ajout de la classe comme au montage.
+@keyframes brume-thread-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+#message-list .messages-wrap.ready {
+  animation: brume-thread-in 260ms @brume-ease-out;
+}
+
+// Dossier vide : le message et son icône montent doucement (la base : fondu d'une
+// seconde, qui paraissait lent).
+.empty-state {
+  > div {
+    transition: opacity 320ms ease-out;
+  }
+  .perspective-empty-state {
+    transform: translateY(8px);
+    transition: opacity 320ms ease-out, transform 420ms @brume-ease-out;
+    img {
+      transform: scale(0.9);
+      transition: transform 480ms @brume-ease-spring;
+    }
+  }
+  &.active .perspective-empty-state {
+    transform: none;
+    img {
+      transform: none;
+    }
+  }
+}
+
+// Pages vides des autres sections (aucun contact choisi, aucun agenda, aucune activité) :
+// même montée, à l'affichage. Un léger retard évite un éclair quand le contenu arrive
+// aussitôt.
+@keyframes brume-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.contacts-empty-state,
+.calendar-empty-state-content,
+.activity-feed-empty-state,
+.empty-state-container {
+  animation: brume-rise 360ms @brume-ease-out 60ms backwards;
+}
+
+// Changement de section par le rail (Mail, Calendrier, Contacts...), fil ouvert en mode
+// liste, onglet des Préférences : les colonnes de contenu montées entrent en fondu rapide
+// au lieu d'un remplacement sec. Le cadre (rail, barre d'outils) reste en place, et les
+// barres latérales aussi : elles fondaient depuis le fond clair de la fenêtre, d'où un
+// éclair (net sur l'ardoise) en quittant Contacts, dont la barre latérale est remontée.
+@keyframes brume-page-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.nav-rail-content .sheet > div > [class*='column-']:not(.column-RootSidebar):not(.column-CalendarSidebar):not(.column-ContactsSidebar):not(.column-PreferencesSidebar),
+.preferences-content .scroll-region-content-inner > * {
+  animation: brume-page-in 160ms ease-out;
+}
+
+// Suggestions de recherche : elles descendent du champ.
+@keyframes brume-drop-down {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.thread-search-bar .suggestions {
+  animation: brume-drop-down 160ms @brume-ease-out;
+}
+
+// Toast "Annuler" : il monte avec un léger rebond (durée de la base, 150 ms, que
+// Mailspring attend avant de retirer l'élément).
+.undo-redo-toast-fade-enter {
+  transform: translate3d(0, 10px, 0) scale(0.96);
+}
+.undo-redo-toast-fade-enter.undo-redo-toast-fade-enter-active {
+  transform: none;
+  transition: opacity 150ms ease-out, transform 150ms @brume-ease-spring;
+}
+
+//============================ Messagerie ================================//
+
+// Actions au survol d'un fil (archiver, corbeille, reporter) : elles glissent de 6pt en
+// apparaissant au lieu de surgir. Mailspring les affiche au survol (display) : l'animation
+// joue à chaque entrée du pointeur sur une ligne.
+@keyframes brume-hover-actions {
+  from {
+    opacity: 0;
+    transform: translateX(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.thread-list .list-item:hover .list-column-HoverActions {
+  animation: brume-hover-actions 140ms ease-out;
+}
+
+// Message déplié dans un fil : Mailspring remplace la ligne repliée par la carte complète,
+// qui entre en fondu. À l'ouverture du fil, ce fondu se confond avec celui du fil.
+@keyframes brume-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+#message-list article.message-item-wrap:not(.collapsed) {
+  animation: brume-fade-in 200ms ease-out;
+}
+
+// Réponse dans le fil : le composeur monte de 8pt en s'ouvrant.
+#message-list .composer-outer-wrap {
+  animation: brume-rise 280ms @brume-ease-out;
+}
+
+// Pièce jointe ajoutée au composeur : la carte apparaît avec un léger rebond.
+@keyframes brume-attachment-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.composer-inner-wrap .nylas-attachment-item {
+  animation: brume-attachment-in 320ms @brume-ease-spring;
+}
+
+// Bandeaux du fil (hameçonnage, rappel de relance, traduction) : ils descendent de 4pt
+// en apparaissant.
+@keyframes brume-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+.phishingIndicator,
+.send-reminders-header,
+.translate-message-header {
+  animation: brume-banner-in 260ms @brume-ease-out;
+}
+
+// Cloche d'activité : elle sonne une fois quand une ouverture ou un clic est signalé
+// (classe .unread). Elle sonne aussi quand la barre d'outils de Mail se redessine
+// (retour dans Mail) tant qu'il reste de l'activité non lue.
+.sheet-toolbar .toolbar-activity .activity-toolbar-icon.unread {
+  transform-origin: 50% 12%;
+  animation: brume-icon-ring 620ms ease-out;
+}
+
+//============================ Accessibilité ============================//
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .nav-rail .nav-rail-item,
+  .thread-list .thread-icon[role='button'],
+  .draft-list .thread-icon[role='button'],
+  .outline-view .disclosure-triangle div,
+  .empty-state > div,
+  .empty-state .perspective-empty-state,
+  .empty-state .perspective-empty-state img,
+  .undo-redo-toast-fade-enter.undo-redo-toast-fade-enter-active {
+    transition: none !important;
+    transform: none !important;
+  }
+  .outline-view .item-container.dropping .item,
+  .outline-view .item.selected .icon img.content-mask,
+  .thread-list .list-item:hover .list-column-HoverActions,
+  #message-list article.message-item-wrap:not(.collapsed),
+  #message-list .composer-outer-wrap,
+  .composer-inner-wrap .nylas-attachment-item,
+  .phishingIndicator,
+  .send-reminders-header,
+  .translate-message-header,
+  .sheet-toolbar .toolbar-activity .activity-toolbar-icon.unread,
+  .insertion-point div,
+  #message-list .messages-wrap.ready,
+  .contacts-empty-state,
+  .calendar-empty-state-content,
+  .activity-feed-empty-state,
+  .empty-state-container,
+  .nav-rail-content .sheet > div > [class*='column-']:not(.column-RootSidebar):not(.column-CalendarSidebar):not(.column-ContactsSidebar):not(.column-PreferencesSidebar),
+  .preferences-content .scroll-region-content-inner > *,
+  .thread-search-bar .suggestions {
+    animation: none !important;
+  }
+}
