@@ -100,7 +100,7 @@ styles/
 
 ## Behavior
 
-A click in the empty area of the list closes the open message and clears the selection; a click elsewhere in the window removes the keyboard cursor frame. Mailspring does not handle these clicks.
+A click in the empty area of the list closes the open message and clears the checked threads. A click on the empty background of the sidebar or of the reading pane closes the open message only, unless text is selected, the click leaves a text field, or a reply is in progress. A click elsewhere in the window removes the keyboard cursor frame. In the list layout, an open message stays open. Mailspring does not handle these clicks.
 
 A "Sync New Mail Now" button is added at the top right of the window (at the end of the search ribbon in list layout): it sends the same command as F5.
 

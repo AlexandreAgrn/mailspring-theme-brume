@@ -2,9 +2,12 @@
 //
 // 1. Clic dans la zone vide de la liste (sous la dernière ligne) : plus de fil ouvert
 //    dans le volet de lecture, plus de cases cochées, plus de curseur clavier.
-// 2. Clic ailleurs dans la fenêtre (barre latérale, volet de lecture...) : le curseur
-//    clavier de la liste (le cadre autour de la dernière ligne cliquée) disparaît.
-//    Les cases cochées et le fil ouvert sont conservés.
+// 2. Clic sur un fond vide hors de la liste (sous les dossiers de la barre latérale,
+//    autour des messages du volet de lecture) : plus de fil ouvert. Une liste qui remplit
+//    la fenêtre n'a pas de zone vide, il en faut donc une ailleurs. Les cases cochées
+//    sont conservées, et rien ne change en mode liste.
+// 3. Clic ailleurs dans la fenêtre : seul le curseur clavier de la liste (le cadre autour
+//    de la dernière ligne cliquée) disparaît.
 //
 // Mailspring ne gère pas ces clics, et une feuille de style ne peut pas modifier une
 // sélection : d'où ce module, chargé à l'activation du thème et retiré quand on en change.
@@ -27,6 +30,15 @@ const NOT_EMPTY = '.list-item, .scrollbar-track, .list-tabular-header, button, i
 // d'outils et sa barre de sélection multiple, menus et popovers ouverts depuis la liste).
 const ACTS_ON_LIST = '.sheet-toolbar-container, .fixed-popover-container, .modal-container';
 
+// Fonds vides hors de la liste. Liste fermée, et comparée à l'élément cliqué lui-même (pas à
+// ses parents) : un clic sur un dossier, un message ou un élément inconnu n'y tombe jamais.
+const BACKGROUNDS = ['.account-sidebar', '#message-list .messages-wrap']
+  .flatMap((region) => [
+    `${region} > .scroll-region-content`,
+    `${region} > .scroll-region-content > .scroll-region-content-inner`,
+  ])
+  .join(', ');
+
 function ms() {
   return require('mailspring-exports');
 }
@@ -43,9 +55,37 @@ function clearKeyboardCursor(collection) {
 // bougent pendant le clic, à l'arrivée d'un message) tomberait sur le conteneur de la
 // liste et passerait pour un clic dans le vide. On n'agit que si les deux coïncident.
 let pointerDownTarget = null;
+let busyAtPointerDown = false;
 
 function onPointerDown(event) {
   pointerDownTarget = event.target;
+  busyAtPointerDown = isBusy();
+}
+
+// Vrai si le clic sert d'abord à quitter autre chose : une saisie (recherche, réponse) ou du
+// texte sélectionné, y compris dans le corps d'un message, qui est une iframe. Mesuré à
+// l'appui, avant que le navigateur ne retire le focus ou la sélection.
+function isBusy() {
+  const active = document.activeElement;
+  if (active && active.matches('input, textarea, select, [contenteditable="true"]')) return true;
+  if (document.querySelector('#message-list .composer-inner-wrap')) return true;
+  if (!window.getSelection().isCollapsed) return true;
+  return Array.from(document.querySelectorAll('#message-list iframe')).some((frame) => {
+    try {
+      return !frame.contentWindow.getSelection().isCollapsed;
+    } catch (err) {
+      return false;
+    }
+  });
+}
+
+// Fil affiché dans le volet de lecture, à droite ou sous la liste. Rien à faire en mode
+// liste : la liste n'y est pas visible quand un fil est ouvert.
+function closeOpenItem(collection) {
+  const { Actions, FocusedContentStore, WorkspaceStore } = ms();
+  if (WorkspaceStore.layoutMode() === 'list' || !FocusedContentStore.focused(collection)) return;
+  Actions.setFocus({ collection, item: null });
+  clearKeyboardCursor(collection);
 }
 
 function onClick(event) {
@@ -58,10 +98,13 @@ function onClick(event) {
 
   const list = LISTS.find((l) => target.closest(l.selector));
 
-  // 2. Clic hors de la liste.
+  // 2 et 3. Clic hors de la liste.
   if (!list) {
     if (target.closest(ACTS_ON_LIST)) return;
+    const onBackground = target.matches(BACKGROUNDS) && !busyAtPointerDown;
     for (const l of LISTS) {
+      if (!document.querySelector(l.selector)) continue;
+      if (onBackground) closeOpenItem(l.collection);
       if (document.querySelector(`${l.selector} .keyboard-cursor`)) {
         clearKeyboardCursor(l.collection);
       }
@@ -72,17 +115,9 @@ function onClick(event) {
   // 1. Clic dans la zone vide de la liste.
   if (!target.closest('.list-container') || target.closest(NOT_EMPTY)) return;
 
-  const { Actions, FocusedContentStore, WorkspaceStore } = ms();
-
   // Cases cochées (sélection multiple).
   AppEnv.commands.dispatch('multiselect-list:deselect-all');
-
-  // Fil affiché dans le volet de lecture (disposition en colonnes uniquement : en mode
-  // liste, la liste n'est pas visible quand un fil est ouvert).
-  if (WorkspaceStore.layoutMode() === 'split' && FocusedContentStore.focused(list.collection)) {
-    Actions.setFocus({ collection: list.collection, item: null });
-  }
-
+  closeOpenItem(list.collection);
   clearKeyboardCursor(list.collection);
 }
 

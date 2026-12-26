@@ -91,7 +91,7 @@ Every line of the header starts on the same edge: recipients, sender, subject, t
 
 ### A few touches that need code
 
-- **Click to deselect**: clicking the empty area of the list closes the open message and clears the selection; clicking anywhere else removes the keyboard cursor frame.
+- **Click to deselect**: clicking an empty background (under the list, under the folders or around the message) closes the open message; under the list, it also clears the checked threads. The message stays open while text is selected or a reply is in progress. Clicking anywhere else removes the keyboard cursor frame.
 - **Sync button**: a "Sync New Mail Now" capsule at the top right of the window, same as F5.
 - **Sender address in Spam**: in the Spam (Junk) folder only, the sender's address appears under their name, local part muted and domain in full weight. When an address is too long, the start fades out and the end of the domain stays visible; the full address is in the tooltip.
 
