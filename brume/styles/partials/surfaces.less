@@ -114,6 +114,15 @@ body .sheet-toolbar {
     }
   }
 
+  // Barre de sélection (fils ou brouillons cochés) : elle glisse par-dessus la barre, donc
+  // fond opaque de la même couleur.
+  .selection-bar .absolute {
+    background-color: @brume-sidebar-bg;
+    .inner .centered {
+      color: @brume-sidebar-text;
+    }
+  }
+
   // Champs de recherche (fils, contacts, évènements) : verre de la barre, texte, curseur
   // et icônes au ton de la barre latérale. Au focus : anneau d'accent (la règle de
   // controls.less est moins spécifique que celle-ci, d'où sa reprise ici) et loupe et

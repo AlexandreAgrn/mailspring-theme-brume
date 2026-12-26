@@ -174,14 +174,13 @@ body.platform-darwin {
   color: @brume-ink;
 }
 
-// Barre de sélection multiple (remplace la recherche quand plusieurs fils sont cochés) :
-// même blanc que la colonne, sans les filets verticaux de la base ; libellé discret.
+// Barre de sélection (remplace la recherche quand un ou plusieurs fils sont cochés) : sans
+// les filets verticaux de la base, libellé discret. Couleurs dans .brume-on-chrome()
+// (surfaces.less), comme tout ce qui se pose sur la barre de la fenêtre principale.
 .sheet-toolbar .selection-bar .absolute {
   border-left: 0;
   border-right: 0;
-  background-color: @brume-paper;
   .inner .centered {
-    color: @text-color-very-subtle;
     font-size: @font-size-small;
   }
 }
