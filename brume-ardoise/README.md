@@ -8,7 +8,7 @@ A color variant of Brume for Mailspring: the slate sidebar and coral accent of D
 2. **Preferences > Appearance** (or **Mailspring > Change Theme...**), then "Brume Ardoise".
 3. **Quit Mailspring completely (Cmd+Q) and relaunch it**, or the first "New Message" window keeps the default theme.
 
-Built and tested on Mailspring 2.0.2. On Mailspring 1.26, keep version 2.4.1.
+Built and tested on Mailspring 2.0.3. Mailspring 2.0.3 needs Brume 3.1 or later: with Brume 2.4.0 to 3.0 active, it does not start. On Mailspring 1.26, keep version 2.4.1.
 
 Brume and Brume Ardoise can be installed side by side: switch from one to the other with Change Theme....
 

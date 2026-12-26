@@ -298,23 +298,44 @@ function syncSenderAddress() {
   senderAddressRegistered = wanted;
 }
 
+// Mailspring active le thème enregistré pendant la construction d'AppEnv, avant d'avoir
+// chargé ses propres modèles. Lire un store à ce moment-là fait charger flux/attributes
+// avant flux/models/model : depuis la 2.0.3, cet ordre tombe sur un import circulaire et la
+// fenêtre ne démarre plus. Tout ce qui touche à mailspring-exports attend donc la fin de
+// cette construction, qui est synchrone : un minuteur à 0 suffit.
+let startTimer = null;
+let started = false;
+
+function start() {
+  startTimer = null;
+  started = true;
+
+  const { ComponentRegistry, WorkspaceStore, FocusedPerspectiveStore } = ms();
+  SyncNowButton = buildSyncNowButton();
+  ComponentRegistry.register(SyncNowButton, {
+    location: WorkspaceStore.Sheet.Threads.Toolbar.Right,
+  });
+
+  SenderAddress = buildSenderAddress();
+  unlistenPerspective = FocusedPerspectiveStore.listen(syncSenderAddress);
+  syncSenderAddress();
+
+  document.addEventListener('pointerdown', onPointerDown, true);
+  document.addEventListener('click', onClick);
+}
+
 module.exports = {
   activate() {
     if (!AppEnv.isMainWindow()) return;
-    document.addEventListener('pointerdown', onPointerDown, true);
-    document.addEventListener('click', onClick);
-
-    const { ComponentRegistry, WorkspaceStore, FocusedPerspectiveStore } = ms();
-    SyncNowButton = buildSyncNowButton();
-    ComponentRegistry.register(SyncNowButton, {
-      location: WorkspaceStore.Sheet.Threads.Toolbar.Right,
-    });
-
-    SenderAddress = buildSenderAddress();
-    unlistenPerspective = FocusedPerspectiveStore.listen(syncSenderAddress);
-    syncSenderAddress();
+    clearTimeout(startTimer);
+    startTimer = setTimeout(start, 0);
   },
   deactivate() {
+    clearTimeout(startTimer);
+    startTimer = null;
+    if (!started) return;
+    started = false;
+
     document.removeEventListener('pointerdown', onPointerDown, true);
     document.removeEventListener('click', onClick);
     const { ComponentRegistry } = ms();

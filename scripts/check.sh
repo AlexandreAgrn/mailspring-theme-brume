@@ -13,7 +13,7 @@
 #
 # Compiling needs a checkout of Mailspring's sources at the targeted version (the themes
 # import its base variables and mixins), and Node.js for less 3, Mailspring's compiler:
-#   git clone --depth 1 --branch 2.0.2 https://github.com/Foundry376/Mailspring.git
+#   git clone --depth 1 --branch 2.0.3 https://github.com/Foundry376/Mailspring.git
 #   MAILSPRING_SRC=path/to/Mailspring scripts/check.sh
 # Without MAILSPRING_SRC, the compile step is skipped. LESSC overrides the compiler
 # command (default: npx -y -p less@3 lessc).

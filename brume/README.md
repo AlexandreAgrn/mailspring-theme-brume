@@ -8,7 +8,7 @@ A light theme for Mailspring: minimal, pastel, designed around the Liquid Glass 
 2. **Preferences > Appearance** (or **Mailspring > Change Theme...**), then "Brume". With "Switch themes with the system", set it as the light theme.
 3. **Quit Mailspring completely (Cmd+Q) and relaunch it.** Mailspring keeps a preloaded composer window that only sees the themes present when it opened: without a restart, the first "New Message" window shows the default theme.
 
-Built and tested on Mailspring 2.0.2. On Mailspring 1.26, keep version 2.4.1.
+Built and tested on Mailspring 2.0.3. Mailspring 2.0.3 needs Brume 3.1 or later: with Brume 2.4.0 to 3.0 active, it does not start. On Mailspring 1.26, keep version 2.4.1.
 
 To iterate on the theme: edit the installed copy in `~/Library/Application Support/Mailspring/packages/brume/styles`, then **Developer > Reload**.
 

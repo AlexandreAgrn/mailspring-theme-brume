@@ -54,7 +54,9 @@ To remove a theme, pick another one in Preferences > Appearance, quit Mailspring
 | Windows | `%APPDATA%\Mailspring\packages` |
 | Linux | `~/.config/Mailspring/packages` |
 
-Built and tested on Mailspring 2.0.2. Mailspring 1.26 is no longer tested: use [Brume 2.4.1](https://github.com/AlexandreAgrn/mailspring-theme-brume/tree/v2.4.1) there.
+Built and tested on Mailspring 2.0.3. Mailspring 2.0.3 needs Brume 3.1 or later: with Brume 2.4.0 to 3.0 active, it does not start. If you are locked out, quit Mailspring, replace the `brume` or `brume-ardoise` folder in the folder above with the one from the latest release, then relaunch.
+
+Mailspring 1.26 is no longer tested: use [Brume 2.4.1](https://github.com/AlexandreAgrn/mailspring-theme-brume/tree/v2.4.1) there.
 
 ## What's inside
 
