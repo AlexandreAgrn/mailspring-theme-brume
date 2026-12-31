@@ -124,21 +124,36 @@ To make your own color variant, copy `brume-ardoise`, rename it in `package.json
 
 Screenshots show fictional demo accounts and messages.
 
-## 🔑 Companion plugin: Sign-in Codes
+## 🧩 Companion plugins
 
-<p align="center">
-  <a href="https://github.com/AlexandreAgrn/mailspring-sign-in-codes"><img src="https://raw.githubusercontent.com/AlexandreAgrn/mailspring-sign-in-codes/main/docs/preview.png" alt="Sign-in Codes: code pill in the thread list, Copy button in the message header and on the notification" width="80%"></a>
-</p>
+Four plugins made to sit naturally in Brume and Brume Ardoise: they take the theme's accent color. They work with any other theme too. Everything happens on your computer, and none of them makes network requests.
 
-**Stop digging through emails for sign-in codes.** [Sign-in Codes](https://github.com/AlexandreAgrn/mailspring-sign-in-codes) spots one-time codes in incoming mail and puts them one click away:
-
-- a pill with the code before the subject, copied in one click;
-- a Copy button in the message header;
-- a "Copy code" button right on the new-mail notification.
-
-Detection runs on your computer, the plugin makes no network requests, codes stay in memory only, and a copied code leaves the clipboard after 90 seconds. Made to sit naturally in Brume and Brume Ardoise: its pill takes the theme's accent color.
-
-**[Get Sign-in Codes](https://github.com/AlexandreAgrn/mailspring-sign-in-codes/releases/latest)**
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/AlexandreAgrn/mailspring-sign-in-codes"><img src="https://raw.githubusercontent.com/AlexandreAgrn/mailspring-sign-in-codes/main/docs/preview.png" alt="Sign-in Codes: code pill in the thread list, Copy button in the message header and on the notification"></a>
+      <p><b><a href="https://github.com/AlexandreAgrn/mailspring-sign-in-codes">Sign-in Codes</a></b><br>Spots one-time codes in incoming mail and puts them one click away: before the subject, in the message header and on the notification. A copied code leaves the clipboard after 90 seconds.</p>
+      <p><a href="https://github.com/AlexandreAgrn/mailspring-sign-in-codes/releases/latest">Get Sign-in Codes</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/AlexandreAgrn/mailspring-tracker-blocker"><img src="https://raw.githubusercontent.com/AlexandreAgrn/mailspring-tracker-blocker/main/docs/message.png" alt="Tracker Blocker: a line above the message names the trackers that were blocked"></a>
+      <p><b><a href="https://github.com/AlexandreAgrn/mailspring-tracker-blocker">Tracker Blocker</a></b><br>Blocks tracking pixels in the mail you receive and names who was tracking you. Other images keep loading, and links lose their tracking parameters.</p>
+      <p><a href="https://github.com/AlexandreAgrn/mailspring-tracker-blocker/releases/latest">Get Tracker Blocker</a></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <a href="https://github.com/AlexandreAgrn/mailspring-winmail-reader"><img src="https://raw.githubusercontent.com/AlexandreAgrn/mailspring-winmail-reader/main/docs/files.png" alt="Winmail Reader: the files found inside winmail.dat"></a>
+      <p><b><a href="https://github.com/AlexandreAgrn/mailspring-winmail-reader">Winmail Reader</a></b><br>Opens the winmail.dat attachments sent by Outlook: the real files, meeting invitations and text hidden inside.</p>
+      <p><a href="https://github.com/AlexandreAgrn/mailspring-winmail-reader/releases/latest">Get Winmail Reader</a></p>
+    </td>
+    <td width="50%" valign="top">
+      <a href="https://github.com/AlexandreAgrn/mailspring-send-check"><img src="https://raw.githubusercontent.com/AlexandreAgrn/mailspring-send-check/main/docs/settings.png" alt="Send Check: the list of checks in the preferences"></a>
+      <p><b><a href="https://github.com/AlexandreAgrn/mailspring-send-check">Send Check</a></b><br>A last look before a message leaves: missing attachment in nine languages, look-alike address, unusual account, too many visible recipients.</p>
+      <p><a href="https://github.com/AlexandreAgrn/mailspring-send-check/releases/latest">Get Send Check</a></p>
+    </td>
+  </tr>
+</table>
 
 ## 🛠️ Contributing
 
