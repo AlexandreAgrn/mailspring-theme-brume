@@ -80,6 +80,15 @@
   }
 }
 
+//===================== Plugin mailspring-unthreaded ====================//
+// Mail sélectionné : le plugin pose un texte sombre sur l'accent plein (2,5:1). Même fond
+// doux que le fil ouvert, et l'encre du thème par les variables que le plugin prévoit.
+.unthreaded-thread-list .unthreaded-row.selected {
+  --unthreaded-selected-text-color: @brume-ink;
+  --unthreaded-selected-subtle-text-color: @text-color-subtle;
+  background: @list-focused-bg;
+}
+
 //===================== Rechercher dans le fil (⌘F) =====================//
 // Bandeau gris à filet, champ et boutons nus. Devient une barre légère : champ en
 // capsule, compteur dans le champ, flèches et fermeture en boutons ronds.

@@ -3,7 +3,7 @@
   "displayName": "Brume",
   "theme": "ui",
   "main": "./lib/main",
-  "version": "3.1.0",
+  "version": "3.2.0",
   "description": "A light, minimal, pastel theme for Mailspring, designed around Apple's Liquid Glass (macOS 26).",
   "license": "MIT",
   "engines": {
