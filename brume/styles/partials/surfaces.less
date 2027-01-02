@@ -60,6 +60,13 @@ body .sheet-toolbar {
     background-color: @brume-sidebar-bg;
   }
 
+  // Couleur par défaut : vaut pour les boutons ajoutés par un plugin qui suivent celle de
+  // la barre. Les suggestions de recherche, calque clair, gardent l'encre.
+  color: @brume-sidebar-text;
+  .suggestions {
+    color: @brume-ink;
+  }
+
   // Textes et boutons nus.
   .item-back,
   .item-back-title,
@@ -177,6 +184,27 @@ body .sheet-toolbar {
   }
   .btn-toolbar.brume-sync-now:hover .brume-sync-now-icon {
     background-color: @brume-chrome-capsule-icon-hover;
+  }
+
+  // Plugin mailspring-unthreaded : ses boutons de vue prennent @text-color, l'encre du
+  // contenu, illisible sur l'ardoise (1,1:1). `.unthreaded-subtoggle` n'existe que
+  // jusqu'à sa version 1.0.2.
+  .unthreaded-toolbar-toggle,
+  .unthreaded-subtoggle {
+    background: @brume-chrome-capsule-bg;
+    border-color: @brume-sidebar-hairline;
+  }
+  .unthreaded-toolbar-chip {
+    color: @brume-sidebar-text;
+    &:hover {
+      background: @brume-sidebar-hover;
+      color: @brume-sidebar-strong;
+    }
+    &.active {
+      background: @brume-sidebar-selected-bg;
+      border-color: transparent;
+      color: @brume-sidebar-strong;
+    }
   }
 }
 

@@ -118,6 +118,7 @@ To make your own color variant, copy `brume-ardoise`, rename it in `package.json
 
 - Mailspring's window is opaque, so the desktop does not show through the sidebar as in native apps.
 - Designed and tested on macOS. It works on Windows and Linux too, but the toolbar capsules only appear on macOS.
+- Buttons that a plugin adds to the toolbar take the toolbar's color. If a plugin sets its own text color, they can be hard to read on Brume Ardoise's dark toolbar: [open an issue](https://github.com/AlexandreAgrn/mailspring-theme-brume/issues) with its name.
 - Spam addresses show in the wide list layout only (list mode, or a message list wider than 540pt). Mailspring's narrow layout has no room for them.
 - Email bodies keep their own formatting: Mailspring renders them in an isolated frame that themes cannot reach.
 - The account setup window always uses Mailspring's default look: Mailspring disables themes there on purpose.
